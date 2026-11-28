@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Y6 Term 1 Reviewer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Lao:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ink:#26302a;--muted:#5d6a61;--line:#e1e6de;--card:#ffffff;--page:#f8f7f1;
@@ -53,7 +53,19 @@ p{margin:6px 0}
 .btn:disabled{opacity:.4;cursor:default}
 .btn2{background:transparent;border:2px solid var(--green);color:var(--green-d);border-radius:12px;padding:9px 18px;font-weight:700}
 .link{background:none;border:0;color:var(--green-d);text-decoration:underline;padding:4px 0}
-.say{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:15px;vertical-align:middle}
+.says{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;vertical-align:middle}
+.say{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+.say:hover{border-color:var(--tc,#4f7d5a)}
+.say.playing{background:var(--tl,#e6efe7);border-color:var(--tc,#4f7d5a)}
+.say.playing::after{content:" ■";font-size:.8em}
+.say.lo-b,.lao{font-family:"Noto Sans Lao","Phetsarath OT","Leelawadee UI","Lao UI",sans-serif}
+.lao{display:block;color:var(--muted);font-size:.95em;line-height:1.75;margin-top:4px;font-weight:400}
+.lao.sm{font-size:.82em;line-height:1.6;margin-top:2px}
+h1 .lao,h2 .lao{font-size:.62em}h3 .lao{font-size:.78em}
+.arow{margin:2px 0 8px}
+.aerr{color:#9a4a42;font-size:.82em}
+.ahead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.ahead h2{margin:0}
+.leadrow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin:0 0 16px}.leadrow .lead{margin:0;flex:1 1 280px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 
 /* home map */
@@ -254,7 +266,7 @@ canvas#draw{width:100%;height:auto;background:#fff;border:1px solid var(--line);
   <div class="hd">
     <button class="brand" id="home" aria-label="Go to the topic map"><span class="logo" aria-hidden="true">🧭</span><span class="t">Y6 Term 1 Reviewer</span></button>
     <nav class="main" id="nav" aria-label="Main"></nav>
-    <span class="hright"><span class="seg" id="fsz" aria-label="Text size"><button data-v="0" aria-label="Normal text">A</button><button data-v="1" aria-label="Bigger text">A+</button><button data-v="2" aria-label="Biggest text">A++</button></span>
+    <span class="hright"><span class="seg" id="lang" aria-label="Language"><button data-l="en">English</button><button data-l="lo"><span class="lg">English + </span>ລາວ</button></span><span class="seg" id="fsz" aria-label="Text size"><button data-v="0" aria-label="Normal text">A</button><button data-v="1" aria-label="Bigger text">A+</button><button data-v="2" aria-label="Biggest text">A++</button></span>
     <span class="stars" id="starCount" aria-live="polite">⭐ 0</span></span>
   </div>
 </header>
@@ -266,8 +278,22 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k,d){try{const v=localStorage.getItem('y6rev_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('y6rev_'+k,JSON.stringify(v))}catch(e){}}};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
-const SAY=t=>`<button class="say" data-say="${encodeURIComponent(t)}" aria-label="Read aloud">🔊</button>`;
+/* ---------- Lao text (please have a Lao-speaking colleague check) ---------- */
+const LO={"algo-title": "ອັລກໍຣິທຶມ ແລະ ແຜນຜັງຂັ້ນຕອນ", "algo-sub": "ຂັ້ນຕອນ, ຮູບຮ່າງ ແລະ ຂໍ້ຜິດພາດ ເທິງເຈ້ຍ", "algo-big": "ອັລກໍຣິທຶມ ຄືຂັ້ນຕອນທີ່ລຽງຕາມລຳດັບ. ແຜນຜັງຂັ້ນຕອນ ສະແດງຂັ້ນຕອນເຫຼົ່ານັ້ນດ້ວຍຮູບຮ່າງ.", "algo-L0": ["ອັລກໍຣິທຶມ", "ອັລກໍຣິທຶມ (algorithm) ຄືລາຍການຂັ້ນຕອນ ຕາມລຳດັບ ເພື່ອແກ້ໄຂບັນຫາ."], "algo-L1": ["ເລີ່ມ ຫຼື ຈົບ", "ຮູບໄຂ່ (oval) ໝາຍເຖິງ ຈຸດເລີ່ມຕົ້ນ ຫຼື ຈຸດຈົບ."], "algo-L2": ["ໜຶ່ງຂັ້ນຕອນ", "ຮູບສີ່ແຈສາກ (rectangle) ແມ່ນໜຶ່ງຂັ້ນຕອນ, ເຊັ່ນ \"ຖອກນ້ຳ\"."], "algo-L3": ["ການຕັດສິນໃຈ", "ຮູບເພັດ (diamond) ຖາມຄຳຖາມ ແມ່ນ ຫຼື ບໍ່. ມັນເຮັດໃຫ້ເກີດທາງແຍກ (branch)."], "algo-L4": ["3 ສ່ວນພື້ນຖານ", "ລຳດັບ (sequence): ເຮັດຕາມລຳດັບ. ທາງແຍກ (branch): ແມ່ນ ຫຼື ບໍ່. ການເຮັດຊ້ຳ (loop): ເຮັດອີກຄັ້ງ."], "algo-L5": ["ຂໍ້ຜິດພາດ 2 ຢ່າງໃນແຜນຜັງ", "ທາງຕັນ (dead end): ບໍ່ມີລູກສອນສຳລັບທາງ \"ບໍ່\". ການເຮັດຊ້ຳທີ່ບໍ່ຢຸດ (runaway loop): ເຮັດຊ້ຳໄປເລື້ອຍ ບໍ່ເຄີຍຢຸດ."], "algo-try": "ເຮັດໝີ່ສຳເລັດຮູບ. ແຕະຂັ້ນຕອນ ຕາມລຳດັບທີ່ຖືກຕ້ອງ. ແຕະຂັ້ນຕອນທີ່ວາງແລ້ວ ເພື່ອເອົາຄືນ.", "algo-Q0": ["ຮູບໃດ ໝາຍເຖິງ ການຕັດສິນໃຈ (ແມ່ນ ຫຼື ບໍ່)?", ["ຮູບໄຂ່", "ຮູບສີ່ແຈສາກ", "ຮູບເພັດ"]], "algo-W0": "ຮູບເພັດ ຖາມຄຳຖາມທີ່ມີສອງທາງ: ແມ່ນ ແລະ ບໍ່.", "algo-Q1": ["\"ນ້ຳຮ້ອນແລ້ວບໍ? ບໍ່\" ບໍ່ມີລູກສອນ. ນີ້ແມ່ນຂໍ້ຜິດພາດແບບໃດ?", ["ທາງຕັນ", "ການເຮັດຊ້ຳທີ່ບໍ່ຢຸດ", "ບໍ່ມີຂໍ້ຜິດພາດ"]], "algo-W1": "ທາງ \"ບໍ່\" ບໍ່ໄປໃສເລີຍ, ສະນັ້ນຫຸ່ນຍົນຕິດຄ້າງ. ນັ້ນແມ່ນທາງຕັນ.", "algo-Q2": ["ອັລກໍຣິທຶມ ແມ່ນຫຍັງ?", ["ລາຍການຂັ້ນຕອນ ຕາມລຳດັບ", "ຄອມພິວເຕີຊະນິດໜຶ່ງ", "ສຽງປະກອບ"]], "algo-W2": "ອັລກໍຣິທຶມ ຄືຂັ້ນຕອນຕາມລຳດັບ ເພື່ອແກ້ໄຂບັນຫາ.", "scratch-title": "ພື້ນຖານ Scratch", "scratch-sub": "ສະໄປຣ໌, ເຫດການ ແລະ ຖ້າ-ແລ້ວ", "scratch-big": "ເຫດການ ເລີ່ມຊຸດຄຳສັ່ງ. ບລັອກ ເຮັດວຽກຈາກເທິງລົງລຸ່ມ.", "scratch-L0": ["ເວທີ ແລະ ສະໄປຣ໌", "ເວທີ (stage) ແມ່ນບ່ອນທີ່ທຸກຢ່າງເກີດຂຶ້ນ. ສະໄປຣ໌ (sprite) ແມ່ນຕົວລະຄອນ. ພາບພື້ນຫຼັງ (backdrop) ແມ່ນສາກຫຼັງ."], "scratch-L1": ["ເຫດການ", "ເຫດການ (event) ເລີ່ມຊຸດຄຳສັ່ງ (script)."], "scratch-L2": ["ລຳດັບ", "ບລັອກ ເຮັດວຽກຈາກເທິງລົງລຸ່ມ, ເທື່ອລະອັນ."], "scratch-L3": ["ຖ້າ-ແລ້ວ", "ບລັອກ ຖ້າ-ແລ້ວ (if-then) ຈະເຮັດສິ່ງທີ່ຢູ່ຂ້າງໃນ ກໍຕໍ່ເມື່ອຄຳຕອບແມ່ນ \"ແມ່ນ\"."], "scratch-L4": ["ທາຍກ່ອນ ແລ້ວຈຶ່ງລອງ", "ທາຍວ່າຈະເກີດຫຍັງຂຶ້ນ ກ່ອນທີ່ຈະກົດ. ແລ້ວລອງເຮັດ ແລະ ກວດເບິ່ງ!"], "scratch-try": "ເຫດການໃດ ເລີ່ມຊຸດຄຳສັ່ງໃດ? ກົດແຕ່ລະປຸ່ມ. ເບິ່ງວ່າຊຸດຄຳສັ່ງໃດສະຫວ່າງຂຶ້ນ ແລະ ແມວເຮັດຫຍັງ.", "scratch-Q0": ["ບລັອກໃນຊຸດຄຳສັ່ງ ເຮັດວຽກ...", ["ຈາກເທິງລົງລຸ່ມ", "ຈາກລຸ່ມຂຶ້ນເທິງ", "ພ້ອມກັນທັງໝົດ"]], "scratch-W0": "Scratch ເຮັດວຽກຈາກບລັອກເທິງສຸດ ລົງມາ.", "scratch-Q1": ["ບລັອກໃດ ເລີ່ມຊຸດຄຳສັ່ງ ເມື່ອເຈົ້າກົດປຸ່ມຍະຫວ່າງ (space)?", ["ເມື່ອກົດປຸ່ມຍະຫວ່າງ", "ເມື່ອກົດທຸງຂຽວ", "ເມື່ອຄລິກສະໄປຣ໌ນີ້"]], "scratch-W1": "\"ເມື່ອກົດປຸ່ມຍະຫວ່າງ\" ແມ່ນເຫດການຂອງປຸ່ມຍະຫວ່າງ.", "scratch-Q2": ["ເຈົ້າຄວນເຮັດຫຍັງ ກ່ອນ ກົດຊຸດຄຳສັ່ງ?", ["ທາຍວ່າຈະເກີດຫຍັງຂຶ້ນ", "ລຶບມັນຖິ້ມ", "ປິດ Scratch"]], "scratch-W2": "ທາຍກ່ອນ, ແລ້ວລອງເຮັດ ແລະ ກວດເບິ່ງ. ນັ້ນແມ່ນວິທີທີ່ນັກຂຽນໂປຣແກຣມຮຽນຮູ້.", "loops-title": "ການເຮັດຊ້ຳ ແລະ ການປັບໂຄດໃຫ້ສັ້ນລົງ", "loops-sub": "ເຮັດຊ້ຳ, ຕະຫຼອດໄປ ແລະ ຮູບຮ່າງ", "loops-big": "ການເຮັດຊ້ຳ (loop) ເຮັດບລັອກຄືນອີກ, ເຈົ້າຈຶ່ງຂຽນໂຄດໜ້ອຍລົງ.", "loops-L0": ["ເຮັດຊ້ຳ", "ບລັອກ ເຮັດຊ້ຳ (repeat) ເຮັດສິ່ງທີ່ຢູ່ຂ້າງໃນ ຕາມຈຳນວນເທື່ອທີ່ກຳນົດ."], "loops-L1": ["ຕະຫຼອດໄປ", "ບລັອກ ຕະຫຼອດໄປ (forever) ບໍ່ເຄີຍຢຸດເອງ. ກົດປ້າຍຢຸດສີແດງ."], "loops-L2": ["ການປັບໂຄດ", "ປ່ຽນບລັອກທີ່ຕໍ່ກັນຍາວ ໃຫ້ເປັນການເຮັດຊ້ຳທີ່ສັ້ນ. ນັກເຕັ້ນ (Dancer) ຫຼຸດຈາກ 27 ບລັອກ ເຫຼືອ 7 ບລັອກ. ບລັອກໜ້ອຍ = ແກ້ໄຂງ່າຍ."], "loops-L3": ["ກົດຂອງຮູບຮ່າງ", "ຈຳນວນດ້ານ × ມຸມລ້ຽວ = 360. ສີ່ຫຼ່ຽມຈະຕຸລັດ: ເຮັດຊ້ຳ 4, ລ້ຽວ 90. ຫົກຫຼ່ຽມ: ເຮັດຊ້ຳ 6, ລ້ຽວ 60."], "loops-L4": ["ຕະຫຼອດໄປ + ຖ້າ", "ກວດຢູ່ສະເໝີ, ຊ້ຳແລ້ວຊ້ຳອີກ. ບລັອກ ຖ້າ (if) ຕ້ອງຢູ່ຂ້າງໃນ ບລັອກ ຕະຫຼອດໄປ."], "loops-L5": ["ຂໍ້ຜິດພາດຂອງຍາມ", "ເຮັດຊ້ຳ 40 (repeat 40) ເຮັດໃຫ້ຍາມ (Guard) ຢຸດກາງທາງ. ວິທີແກ້: ໃຊ້ ຕະຫຼອດໄປ (forever)."], "loops-try": "ເຄື່ອງແຕ້ມຮູບຮ່າງ. ເລືອກວ່າຈະເຮັດຊ້ຳຈັກເທື່ອ ແລະ ລ້ຽວຈັກອົງສາ. ແລ້ວກົດ Run. ຈື່ໄວ້: ຈຳນວນດ້ານ × ມຸມລ້ຽວ = 360.", "loops-Q0": ["ບລັອກໃດ ບໍ່ເຄີຍຢຸດເອງ?", ["ເຮັດຊ້ຳ 10", "ຕະຫຼອດໄປ", "ລໍຖ້າ 1 ວິນາທີ"]], "loops-W0": "ຕະຫຼອດໄປ ເຮັດວຽກໄປເລື້ອຍ ຈົນກວ່າເຈົ້າຈະກົດປ້າຍຢຸດສີແດງ.", "loops-Q1": ["ສາມຫຼ່ຽມມີ 3 ດ້ານ. ມັນລ້ຽວຈັກອົງສາ ໃນແຕ່ລະເທື່ອ?", null], "loops-W1": "3 × 120 = 360.", "loops-Q2": ["ເບິ່ງບລັອກ. ຄະແນນສຸດທ້າຍ ແມ່ນເທົ່າໃດ?", null], "loops-W2": "ຂ້າງໃນການເຮັດຊ້ຳ: +1 ສາມເທື່ອ = 3. ແລ້ວ +10 ໜຶ່ງເທື່ອ ຢູ່ນອກການເຮັດຊ້ຳ = 13.", "loops-Q3": ["ເປັນຫຍັງ ແບບທີ່ໃຊ້ການເຮັດຊ້ຳ ຈຶ່ງດີກວ່າ ບລັອກທີ່ກັອບປີ້ 27 ອັນ?", ["ມີບ່ອນທີ່ຕ້ອງແກ້ໜ້ອຍກວ່າ", "ມັນມີສີສັນຫຼາຍກວ່າ", "ມັນຊ້າກວ່າ"]], "loops-W3": "ປ່ຽນຕົວເລກດຽວໃນການເຮັດຊ້ຳ ແທນທີ່ຈະປ່ຽນຫຼາຍບລັອກ.", "vars-title": "ຕົວປ່ຽນ", "vars-sub": "ຄະແນນ, ຊີວິດ ແລະ ການຕິດຕາມຄ່າ", "vars-big": "ຕົວປ່ຽນ ຄືກ່ອງທີ່ມີປ້າຍຊື່. ຕັ້ງ (set) ແທນທີ່ຄ່າເກົ່າ, ປ່ຽນ (change) ບວກເພີ່ມ.", "vars-L0": ["ຕົວປ່ຽນ", "ຕົວປ່ຽນ (variable) ຄືກ່ອງທີ່ມີປ້າຍຊື່. ປ້າຍຊື່ ຄືເກົ່າສະເໝີ. ຄ່າທີ່ຢູ່ຂ້າງໃນ ປ່ຽນໄດ້."], "vars-L1": ["ຕັ້ງຄ່າ", "ບລັອກ ຕັ້ງ (set) ແທນທີ່ຄ່າເກົ່າ ດ້ວຍຄ່າໃໝ່."], "vars-L2": ["ປ່ຽນຄ່າ", "ບລັອກ ປ່ຽນ (change) ບວກເພີ່ມໃສ່ຄ່າ. ໃຊ້ -1 ເພື່ອລົບອອກ."], "vars-L3": ["ເລີ່ມໃໝ່", "ວາງບລັອກ ຕັ້ງຄະແນນເປັນ 0 ໄວ້ກ້ອງທຸງຂຽວ, ບໍ່ດັ່ງນັ້ນ ຄະແນນຈະເລີ່ມຈາກເກມເກົ່າ."], "vars-L4": ["ຕິດຕາມຄ່າ", "ຕິດຕາມຄ່າເທື່ອລະຂັ້ນ, ຄືເກມຊອງຈົດໝາຍ. ຂຽນຄ່າລົງ ຫຼັງແຕ່ລະບລັອກ."], "vars-try": "ກ່ອງຄະແນນ. ກົດບລັອກເພື່ອປ່ຽນຄ່າໃນກ່ອງ. ເຮັດໃຫ້ໄດ້ຕາມເປົ້າໝາຍແຕ່ລະອັນ.", "vars-Q0": ["ຄະແນນແມ່ນ 5. ແລ້ວບລັອກ \"ຕັ້ງຄະແນນເປັນ 0\" ເຮັດວຽກ. ຄະແນນແມ່ນເທົ່າໃດ?", null], "vars-W0": "ຕັ້ງ ແທນທີ່ຄ່າເກົ່າ, ສະນັ້ນມັນກາຍເປັນ 0.", "vars-Q1": ["ຊີວິດເລີ່ມທີ່ 3. ຜີຈັບເຈົ້າໄດ້ໜຶ່ງເທື່ອ. ບລັອກໃດເຮັດວຽກ?", ["ປ່ຽນຊີວິດ -1", "ຕັ້ງຊີວິດເປັນ 3", "ປ່ຽນຄະແນນ 1"]], "vars-W1": "ປ່ຽນຊີວິດ -1 ເອົາຊີວິດອອກໜຶ່ງ.", "vars-Q2": ["ຄະແນນສຸດທ້າຍ ແມ່ນເທົ່າໃດ?", null], "vars-W2": "ທຸກຮອບ, ຄະແນນຖືກຕັ້ງເປັນ 0 ແລ້ວ +2. ສະນັ້ນມັນຈົບທີ່ 2.", "vars-Q3": ["ໃນເກມຊອງຈົດໝາຍ, ສິ່ງໃດຄືເກົ່າ?", ["ປ້າຍຊື່", "ຕົວເລກຂ້າງໃນ", "ບໍ່ມີຫຍັງ"]], "vars-W3": "ປ້າຍຊື່ຄືເກົ່າ. ຄ່າຂ້າງໃນປ່ຽນໄປ.", "input-title": "ການປ້ອນຂໍ້ມູນ ແລະ ຖ້າ/ບໍ່ດັ່ງນັ້ນ", "input-sub": "ຖາມ, ຄຳຕອບ, ເຊື່ອມ, ສົ່ງຂໍ້ຄວາມ", "input-big": "ຜູ້ຫຼິ້ນພິມ, Scratch ຈື່ໄວ້, ຖ້າ/ບໍ່ດັ່ງນັ້ນ ຕັດສິນໃຈ.", "input-L0": ["ຖາມ ແລະ ລໍຖ້າ", "ສະແດງກ່ອງ ແລະ ລໍຖ້າໃຫ້ຜູ້ຫຼິ້ນພິມ."], "input-L1": ["ຄຳຕອບ", "ບລັອກ ຄຳຕອບ (answer) ເກັບສິ່ງທີ່ຜູ້ຫຼິ້ນພິມ. ເກັບແຕ່ຄຳຕອບໃໝ່ລ່າສຸດ ເທົ່ານັ້ນ."], "input-L2": ["ເຊື່ອມ", "ບລັອກ ເຊື່ອມ (join) ຕໍ່ຂໍ້ຄວາມເຂົ້າກັນ."], "input-L3": ["ຖ້າ ແລ້ວ ບໍ່ດັ່ງນັ້ນ", "ເລືອກໜຶ່ງໃນສອງທາງ."], "input-L4": ["ສົ່ງຂໍ້ຄວາມ", "ບລັອກ ສົ່ງຂໍ້ຄວາມ (broadcast) ສົ່ງຂໍ້ຄວາມອອກໄປ. ທຸກຊຸດຄຳສັ່ງທີ່ເລີ່ມດ້ວຍ \"ເມື່ອຂ້ອຍໄດ້ຮັບ (when I receive)\" ຈະເຮັດວຽກ."], "input-try": "ລົມກັບໂຣໂບ. ພິມຄຳຕອບ ແລະ ເບິ່ງວ່າບລັອກໃດເຮັດວຽກ.", "input-Q0": ["ຜູ້ຫຼິ້ນພິມ Nok. Scratch ເວົ້າວ່າແນວໃດ?", null], "input-W0": "ເຊື່ອມ ເອົາ \"Hi \" ແລະ ຄຳຕອບ (Nok) ມາຕໍ່ກັນ.", "input-Q1": ["ສ່ວນ ບໍ່ດັ່ງນັ້ນ (else) ເຮັດວຽກເມື່ອໃດ?", ["ເມື່ອຄຳຕອບ ບໍ່ແມ່ນ n", "ເມື່ອຄຳຕອບແມ່ນ n", "ບໍ່ເຄີຍ"]], "input-W1": "ບໍ່ດັ່ງນັ້ນ ເຮັດວຽກ ເມື່ອຄຳຖາມຂອງ ຖ້າ ບໍ່ເປັນຈິງ.", "input-Q2": ["ສົ່ງຂໍ້ຄວາມ (broadcast) ເຮັດຫຍັງ?", ["ສົ່ງຂໍ້ຄວາມ ເພື່ອເລີ່ມຊຸດຄຳສັ່ງອື່ນ", "ລຶບສະໄປຣ໌", "ຫຼິ້ນສຽງ"]], "input-W2": "ຊຸດຄຳສັ່ງທີ່ມີ \"ເມື່ອຂ້ອຍໄດ້ຮັບ\" ຂໍ້ຄວາມນັ້ນ ຈະເລີ່ມເຮັດວຽກ.", "safe-title": "ຮອຍຕີນດິຈິຕອນ ແລະ ການລັອກ", "safe-sub": "ຄວາມເປັນສ່ວນຕົວ ແລະ ຄວາມປອດໄພ ອອນລາຍ", "safe-big": "ຄິດກ່ອນໂພສ. ລັອກບັນຊີຂອງເຈົ້າດ້ວຍສອງລັອກ.", "safe-L0": ["ຮອຍຕີນດິຈິຕອນ", "ທຸກສິ່ງທີ່ເຈົ້າເຮັດອອນລາຍ ຈະປະຮອຍໄວ້: ໂພສ, ການກົດໄລກ໌, ການຄົ້ນຫາ, ການແຊັດ."], "safe-L1": ["ລຶບແລ້ວ ບໍ່ແມ່ນວ່າຫາຍ", "ໝູ່ສາມາດແຄັບໜ້າຈໍ ແລະ ແບ່ງປັນໂພສຂອງເຈົ້າໄດ້. ຄິດກ່ອນໂພສ!"], "safe-L2": ["ຮັກສາຂໍ້ມູນເປັນຄວາມລັບ", "ທີ່ຢູ່, ໂຮງຮຽນ, ເບີໂທ ແລະ ວັນເກີດ ຂອງເຈົ້າ ຕ້ອງເກັບເປັນຄວາມລັບ."], "safe-L3": ["ປະໂຫຍກລະຫັດຜ່ານ", "ໃຊ້ 3 ຄຳແບບສຸ່ມ ເຊັ່ນ pizza-moon-rocket. ຍາວ ແລະ ສຸ່ມ ຈຶ່ງແຂງແຮງ."], "safe-L4": ["ສອງລັອກ (MFA)", "ລະຫັດຜ່ານ + ລະຫັດໃນໂທລະສັບ. ໂຈນຕ້ອງມີທັງສອງຢ່າງ."], "safe-L5": ["ຮູ້, ມີ, ເປັນ", "ລະຫັດຜ່ານ = ຮູ້ (ຢູ່ໃນຫົວ). ລະຫັດໃນໂທລະສັບ = ມີ (ຢູ່ໃນມື). ລາຍນິ້ວມື = ເປັນ (ສ່ວນໜຶ່ງຂອງເຈົ້າ)."], "safe-L6": ["ກົນລະອຸບາຍ ແລະ ຄົນແປກໜ້າ", "ປັອບອັບລາງວັນຟຣີ, ລິ້ງທີ່ແປກ, ຄົນແປກໜ້າໃນແຊັດ: ຢຸດ, ຢ່າກົດ, ບອກຜູ້ໃຫຍ່."], "safe-try1": "ລຶບແລ້ວ ບໍ່ແມ່ນວ່າຫາຍ. ແຊມໂພສຮູບຕະຫຼົກ. ໝູ່ສອງຄົນແຄັບໜ້າຈໍໄວ້ ແລະ ຄົນໜຶ່ງແບ່ງປັນຕໍ່. ກົດ ລຶບ.", "safe-try2": "ຮູ້, ມີ ຫຼື ເປັນ? ແຕະລັອກ, ແລ້ວແຕະກ່ອງທີ່ຖືກຕ້ອງ.", "safe-try3": "ສ້າງປະໂຫຍກລະຫັດຜ່ານ. ພຽງແຕ່ຝຶກເທົ່ານັ້ນ. ຢ່າໃຊ້ຄຳເຫຼົ່ານີ້ກັບບັນຊີແທ້. ແຕະ 3 ຄຳແບບສຸ່ມ.", "safe-Q0": ["ແຊມລຶບຮູບຕະຫຼົກ. ທຸກສຳເນົາຫາຍໄປໝົດບໍ?", ["ແມ່ນ", "ບໍ່, ໝູ່ສາມາດແຄັບໜ້າຈໍໄວ້ໄດ້"]], "safe-W0": "ຮູບແຄັບໜ້າຈໍ ແລະ ການແບ່ງປັນ ຍັງຢູ່ອອນລາຍ.", "safe-Q1": ["ລະຫັດຜ່ານໃດ ແຂງແຮງທີ່ສຸດ?", null], "safe-W1": "ຄຳທີ່ຍາວ ແລະ ສຸ່ມ ເດົາຍາກ.", "safe-Q2": ["ໂຈນຮູ້ລະຫັດຜ່ານຂອງເຈົ້າ. ເຈົ້າມີສອງລັອກ (MFA). ໂຈນເຂົ້າໄດ້ບໍ?", ["ໄດ້", "ບໍ່ໄດ້, ຍັງຕ້ອງມີລະຫັດໃນໂທລະສັບຂອງຂ້ອຍ"]], "safe-W2": "ລັອກທີສອງ ແມ່ນສິ່ງທີ່ເຈົ້າມີ: ໂທລະສັບຂອງເຈົ້າ.", "safe-Q3": ["ແອັບໄຟສາຍຟຣີ ຂໍເບິ່ງລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງເຈົ້າ. ເຈົ້າຈະກົດຫຍັງ?", ["ອະນຸຍາດ", "ບໍ່ອະນຸຍາດ"]], "safe-W3": "ໄຟສາຍ ບໍ່ຈຳເປັນຕ້ອງໃຊ້ລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງເຈົ້າ.", "design-title": "ໂຄງການອອກແບບ", "design-sub": "ໂຈດ, ວາງແຜນ, ສ້າງ, ທົດສອບ", "design-big": "ວາງແຜນ, ສ້າງ, ທົດສອບ, ແລ້ວເຮັດໃຫ້ດີຂຶ້ນ.", "design-L0": ["ໂຈດການອອກແບບ", "ຈຸດປະສົງ: ເຮັດມາເພື່ອຫຍັງ. ສິ່ງທີ່ຕ້ອງມີ: ສິ່ງທີ່ເກມຕ້ອງມີ. ຂໍ້ຈຳກັດ: ຂອບເຂດ ຫຼື ຂໍ້ຫ້າມ."], "design-L1": ["ທາງເລືອກ", "ແຕ້ມສະຕໍຣີບອດ ສອງແບບທີ່ແຕກຕ່າງກັນ. ເລືອກແບບທີ່ດີກວ່າ ແລະ ບອກເຫດຜົນ."], "design-L2": ["ວາງແຜນກ່ອນ", "ຂຽນຂັ້ນຕອນເປັນພາສາອັງກິດແບບງ່າຍ + ແຜນຜັງຂັ້ນຕອນ ທີ່ມີປ້າຍ: ການປ້ອນຂໍ້ມູນ, ຕົວປ່ຽນ, ທາງແຍກ, ການເຮັດຊ້ຳ."], "design-L3": ["ຊະນະ ແລະ ແພ້", "ທຸກເກມຕ້ອງມີວິທີຊະນະ ແລະ ວິທີແພ້."], "design-L4": ["ທົດສອບ ແລະ ແກ້ໄຂ", "ອີກຄູ່ໜຶ່ງທົດສອບເກມ. ແກ້ໄຂໜຶ່ງຢ່າງ. ບັນທຶກ v1 (ເວີຊັນ 1), ແລ້ວ v2 (ເວີຊັນ 2)."], "design-L5": ["ປະເມີນຜົນ", "ກວດເກມຂອງເຈົ້າ ທຽບກັບໂຈດ ແລະ ເກນການປະເມີນ. ຂຽນຂັ້ນຕໍ່ໄປ."], "design-try": "ຈັດໝວດໂຈດ. ແຕະບັດຂໍ້ຄວາມ, ແລ້ວແຕະບ່ອນທີ່ມັນຄວນຢູ່.", "design-Q0": ["\"ໃຊ້ແຕ່ແປ້ນພິມ\" ແມ່ນ...", ["ຈຸດປະສົງ", "ສິ່ງທີ່ຕ້ອງມີ", "ຂໍ້ຈຳກັດ"]], "design-W0": "ມັນແມ່ນຂອບເຂດຂອງການອອກແບບ, ສະນັ້ນມັນແມ່ນຂໍ້ຈຳກັດ.", "design-Q1": ["ເປັນຫຍັງເຮົາບັນທຶກ v1 ແລະ v2?", ["ເພື່ອສະແດງວ່າເຮົາປັບປຸງມັນ", "ເພື່ອໃຊ້ໜ່ວຍຄວາມຈຳຫຼາຍຂຶ້ນ", "ເພາະ Scratch ບອກໃຫ້ເຮັດ"]], "design-W1": "ສອງເວີຊັນ ສະແດງວ່າເຈົ້າທົດສອບ ແລະ ເຮັດໃຫ້ມັນດີຂຶ້ນ.", "design-Q2": ["ເຈົ້າຄວນເຮັດຫຍັງ ກ່ອນ ສ້າງເກມ?", ["ວາງແຜນ: ພາສາອັງກິດແບບງ່າຍ ແລະ ແຜນຜັງຂັ້ນຕອນ", "ແຕ້ມສະໄປຣ໌ ເປັນຊົ່ວໂມງ", "ບໍ່ຕ້ອງເຮັດຫຍັງ"]], "design-W2": "ວາງແຜນກ່ອນ, ແລ້ວສ້າງຕາມແຜນ.", "X0": ["ສີ່ຫຼ່ຽມຈະຕຸລັດ: ເຮັດຊ້ຳ 4, ລ້ຽວຈັກອົງສາ?", null], "XW0": "4 × 90 = 360.", "X1": ["ຕ້ອງວາງ \"ຖ້າແຕະຜູ້ຫຼິ້ນ\" ໄວ້ໃສ ເພື່ອໃຫ້ຜີກວດຢູ່ສະເໝີ?", ["ຂ້າງໃນ ຕະຫຼອດໄປ", "ກ້ອງ ຕະຫຼອດໄປ", "ໃນຖັງຂີ້ເຫຍື້ອ"]], "XW1": "ຢູ່ຂ້າງໃນ ຕະຫຼອດໄປ, ມັນກວດຊ້ຳແລ້ວຊ້ຳອີກ.", "X2": ["ເຮົາລືມ \"ຕັ້ງຄະແນນເປັນ 0\". ເກມຕໍ່ໄປຈະເກີດຫຍັງຂຶ້ນ?", ["ຄະແນນເລີ່ມຈາກຕົວເລກເກົ່າ", "ຄະແນນເປັນ 0 ສະເໝີ", "ເກມລຶບຕົວເອງ"]], "XW2": "ຖ້າບໍ່ຕັ້ງຄ່າໃໝ່, ຄ່າເກົ່າກໍຍັງຢູ່.", "X3": ["ບລັອກ ຄຳຕອບ (answer) ເກັບຫຍັງໄວ້?", ["ສິ່ງທີ່ຜູ້ຫຼິ້ນພິມ", "ຄະແນນ", "ຊຸດແຕ່ງກາຍ"]], "XW3": "ຄຳຕອບ ເກັບສິ່ງໃໝ່ລ່າສຸດທີ່ຜູ້ຫຼິ້ນພິມ.", "X4": ["ຄົນແປກໜ້າໃນແຊັດເກມ ຖາມຊື່ໂຮງຮຽນຂອງເຈົ້າ. ເຈົ້າຈະເຮັດແນວໃດ?", ["ບອກເຂົາ", "ບໍ່ຕອບ ແລະ ບອກຜູ້ໃຫຍ່", "ສົ່ງຮູບໃຫ້"]], "XW4": "ຄົນແປກໜ້າ ກໍຍັງແມ່ນຄົນແປກໜ້າ. ບອກຜູ້ໃຫຍ່ທີ່ເຈົ້າໄວ້ໃຈ.", "X5": ["ລາຍນິ້ວມື ແມ່ນລັອກທີ່ເຈົ້າ...", ["ຮູ້", "ມີ", "ເປັນ"]], "XW5": "ລາຍນິ້ວມື ແມ່ນສ່ວນໜຶ່ງຂອງເຈົ້າ.", "X6": ["ການເຮັດຊ້ຳທີ່ບໍ່ຢຸດ ຍ້ອນຄວາມຜິດພາດ ເອີ້ນວ່າ...", ["ການເຮັດຊ້ຳທີ່ບໍ່ຢຸດ", "ທາງຕັນ", "ລຳດັບ"]], "XW6": "ມັນເຮັດວຽກໄປເລື້ອຍ ແລະ ບໍ່ເຄີຍຈົບ.", "X7": ["ຂໍ້ໃດ ແມ່ນສິ່ງທີ່ຕ້ອງມີ ສຳລັບເກມຂອງເຮົາ?", ["ໃຊ້ ຖາມ ແລະ ຄຳຕອບ", "ຫຼິ້ນໄດ້ພາຍໃນ 2 ນາທີ", "ສອນນັກຮຽນ Year 3"]], "XW7": "ສິ່ງທີ່ຕ້ອງມີ ແມ່ນສິ່ງທີ່ເກມຕ້ອງມີ.", "X8": ["ສະໄປຣ໌ ແມ່ນ...", ["ຕົວລະຄອນໃນ Scratch", "ພາບພື້ນຫຼັງ", "ສຽງ"]], "XW8": "ສະໄປຣ໌ ແມ່ນຕົວລະຄອນ. ພາບພື້ນຫຼັງ ແມ່ນສາກຫຼັງ.", "ui-home": "ຮຽນ 7 ຫົວຂໍ້ ຕາມລຳດັບ. ແຕ່ລະຫົວຂໍ້ມີ 3 ຂັ້ນ: ຮຽນ, ລອງເຮັດ, ກວດ. ທຸກຂັ້ນໄດ້ຮັບດາວໜຶ່ງດວງ.", "ui-learn": "ອ່ານບັດຕາມລຳດັບ. ກົດປຸ່ມລຳໂພງ ເພື່ອຟັງ.", "ui-cards": "ເບິ່ງຮູບ ແລະ ຄຳສັບ. ບອກວ່າມັນໝາຍເຖິງຫຍັງ. ແລ້ວແຕະບັດເພື່ອພິກ.", "ui-final": "15 ຄຳຖາມປະສົມ ຈາກທັງ 7 ຫົວຂໍ້. ຕອບຖືກໃນເທື່ອທຳອິດ ເພື່ອເພີ່ມຈຳນວນທີ່ຕອບຖືກຕິດຕໍ່ກັນ."};
+const LOW={"Start": "ເລີ່ມ", "Boil the water": "ຕົ້ມນ້ຳ", "Put the noodles in the bowl": "ໃສ່ໝີ່ໃນຖ້ວຍ", "Pour the water on the noodles": "ຖອກນ້ຳໃສ່ໝີ່", "Wait 3 minutes": "ລໍຖ້າ 3 ນາທີ", "Eat! End": "ກິນ! ຈົບ", "Teach Year 3 one e-safety rule": "ສອນນັກຮຽນ Year 3 ກົດຄວາມປອດໄພອອນລາຍ 1 ຂໍ້", "Uses ask and answer": "ໃຊ້ ຖາມ ແລະ ຄຳຕອບ", "Keeps a score": "ມີການນັບຄະແນນ", "Playable in 2 minutes": "ຫຼິ້ນໄດ້ພາຍໃນ 2 ນາທີ", "Keyboard only": "ໃຊ້ແຕ່ແປ້ນພິມ", "Has an if then else": "ມີ ຖ້າ ແລ້ວ ບໍ່ດັ່ງນັ້ນ", "Easy words for Year 3": "ຄຳສັບງ່າຍ ສຳລັບ Year 3", "🎯 Purpose": "ຈຸດປະສົງ", "🧩 Requirement": "ສິ່ງທີ່ຕ້ອງມີ", "📏 Constraint": "ຂໍ້ຈຳກັດ", "🧠 Know (in your head)": "ຮູ້ (ຢູ່ໃນຫົວ)", "📱 Have (in your hand)": "ມີ (ຢູ່ໃນມື)", "👆 Are (part of you)": "ເປັນ (ສ່ວນໜຶ່ງຂອງເຈົ້າ)", "Password": "ລະຫັດຜ່ານ", "PIN": "ລະຫັດ PIN", "Phone code": "ລະຫັດໃນໂທລະສັບ", "Key card": "ບັດກະແຈ", "Fingerprint": "ລາຍນິ້ວມື", "Face scan": "ສະແກນໃບໜ້າ", "Correct!": "ຖືກຕ້ອງ!", "Yes, that's it.": "ແມ່ນແລ້ວ.", "Not quite.": "ຍັງບໍ່ຖືກ.", "Have another go.": "ລອງອີກເທື່ອໜຶ່ງ.", "The answer is shown in green.": "ຄຳຕອບທີ່ຖືກ ສະແດງເປັນສີຂຽວ.", "Learn": "ຮຽນ", "Try it": "ລອງເຮັດ", "Check": "ກວດ", "BIG IDEA": "ແນວຄິດຫຼັກ"};
+let LANG=store.get('lang','en');
+const L=(txt,cls)=>LANG==='lo'&&txt?`<span class="lao${cls?' '+cls:''}" lang="lo">${txt}</span>`:'';
+const LW=w=>L(LOW[w],'sm');
+const LQ=id=>LO[id]||[];
+/* ---------- audio: recorded files, same voice on every computer ---------- */
+const AU=new Audio();AU.preload='none';let curB=null;
+function stopAudio(){try{AU.pause()}catch(e){}if(curB)curB.classList.remove('playing');curB=null}
+function audioFail(b){b.classList.remove('playing');if(curB===b)curB=null;const w=b.closest('.says')||b.parentNode;if(!w.querySelector('.aerr')){const n=document.createElement('span');n.className='aerr';n.textContent='Sound not found. Keep the audio folder next to this page.';w.appendChild(n)}}
+function play(b){if(curB===b){stopAudio();return}stopAudio();curB=b;b.classList.add('playing');AU.src=b.dataset.a;const p=AU.play();if(p&&p.catch)p.catch(()=>audioFail(b))}
+AU.onended=()=>stopAudio();AU.onerror=()=>{if(curB)audioFail(curB)};
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b){e.preventDefault();e.stopPropagation();play(b)}},true);
+const SAY=id=>`<span class="says"><button class="say" data-a="audio/en/${id}.mp3" aria-label="Listen in English">🔊 ${LANG==='lo'?'English':'Listen'}</button>${LANG==='lo'?`<button class="say lo-b" lang="lo" data-a="audio/lo/${id}.mp3" aria-label="ຟັງເປັນພາສາລາວ">🔊 ລາວ</button>`:''}</span>`;
+const HEAD=(title,intro,id)=>`<div class="ahead"><h2>${title}</h2>${SAY(id)}</div><p class="muted">${intro}</p>${L(LO[id])}`;
 
 /* ---------- Scratch blocks ---------- */
 const V=x=>`<span class="v">${x}</span>`,O=(...p)=>`<span class="o">${p.join(' ')}</span>`,S=x=>`<span class="s">${x}</span>`,R=x=>`<span class="vr">${x}</span>`;
@@ -383,7 +409,7 @@ const T=[
   {p:'Why do we save v1 and v2?',o:['To show we improved it','To use more memory','Because Scratch says so'],a:0,why:'Two versions show iteration: you tested and made it better.'},
   {p:'What should you do BEFORE building the game?',o:['Plan it: plain English and a flowchart','Paint the sprites for an hour','Nothing'],a:0,why:'Plan first, then build from the plan.'}]},
 ];
-const TI={};T.forEach((t,i)=>TI[t.id]=i);
+const TI={};T.forEach((t,i)=>{TI[t.id]=i;t.check.forEach((q,n)=>{q.id=`${t.id}-Q${n}`;q.wid=`${t.id}-W${n}`});if(t.tryIt.title)t.tryIt.aid=t.id+'-try'});
 
 
 /* ---------- progress ---------- */
@@ -400,14 +426,13 @@ const NAV=[['home','🗺️ Map','Map'],['cards','🃏 Flashcards','Cards'],['fi
 $('#nav').innerHTML=NAV.map(([k,l,sh])=>`<button data-v="${k}"><span class="lg">${l}</span><span class="sh">${sh}</span></button>`).join('');
 $$('#nav button').forEach(b=>b.onclick=()=>go({name:b.dataset.v}));
 $('#home').onclick=()=>go({name:'home'});
-function go(v){try{speechSynthesis.cancel()}catch(e){}view=v;store.set('view',v);render();window.scrollTo({top:0})}
+function go(v){stopAudio();view=v;store.set('view',v);render();window.scrollTo({top:0})}
 function render(){
   $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view.name||(view.name==='topic'&&b.dataset.v==='home')));
   const app=$('#app');
   if(view.name==='topic'){const t=T[TI[view.id]];document.body.style.setProperty('--tc',t.c);document.body.style.setProperty('--tl',t.l)}
   else{document.body.style.setProperty('--tc','#4f7d5a');document.body.style.setProperty('--tl','#e6efe7')}
   if(view.name==='home')homeView(app);else if(view.name==='topic')topicView(app);else if(view.name==='cards')cardsView(app);else finalView(app);
-  $$('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(decodeURIComponent(b.dataset.say))});
   updStars();
 }
 
@@ -416,12 +441,12 @@ function homeView(app){const tot=totalStars(),N=T.length;
   const nextT=T.find(t=>nStars(t.id)<3);const doneN=T.filter(t=>nStars(t.id)===3).length;
   const state=t=>{const n=nStars(t.id);return n===3?'✅ Done':n?n+' of 3 steps':''};
   app.innerHTML=`<section class="panel hero2"><div class="wrap"><h1>Term 1 review: Digital Technologies</h1>
-    <p class="lead" style="margin-bottom:12px">Go through the ${N} topics in order. Each topic has 3 steps: <b>Learn</b>, <b>Try it</b>, <b>Check</b>. Every step gives you a ⭐.</p>
+    <div class="leadrow" style="margin-bottom:12px"><p class="lead">Go through the ${N} topics in order. Each topic has 3 steps: <b>Learn</b>, <b>Try it</b>, <b>Check</b>. Every step gives you a ⭐.${L(LO['ui-home'])}</p>${SAY('ui-home')}</div>
     <button class="btn" id="cont">${nextT?(tot?'Continue: ':'Start: ')+nextT.title:'Go to the Final challenge'} →</button></div>
     <div class="ring" style="--p:${Math.round(tot/24*100)}" aria-label="${tot} of 24 stars"><span>${tot} / 24<small>stars</small></span></div></section>
    <div class="sec-h"><h2>🗺️ Your topics</h2><span class="muted">${doneN} of ${N} done</span></div>
    <div class="path">${T.map((t,i)=>{const n=nStars(t.id);return `<button class="ptile${t===nextT?' nextup':''}${n===3?' done':''}" style="--c:${t.c};--l:${t.l}" data-t="${t.id}">
-     <span class="num">${t.ic}<i>${i+1}</i></span><span><b>${t.title}</b><span class="sub">${t.sub}</span></span>
+     <span class="num">${t.ic}<i>${i+1}</i></span><span><b>${t.title}</b>${L(LO[t.id+'-title'],'sm')}<span class="sub">${t.sub}</span></span>
      <span><span class="state">${t===nextT?'👉 Next up':state(t)}</span><span class="mini">${[0,1,2].map(k=>`<i class="${k<n?'on':''}"></i>`).join('')}</span></span></button>`}).join('')}</div>
    <div class="sec-h"><h2>🏁 When you finish</h2><span class="muted">Practise until you remember everything</span></div>
    <div class="path"><button class="ptile" style="--c:#c9a24a;--l:#faf2df" data-go="cards"><span class="num">🃏</span><span><b>Flashcards</b><span class="sub">Flip all ${FC.length} key ideas until you know them</span></span><span class="state">${store.get('known',[]).length} known</span></button>
@@ -435,14 +460,14 @@ function homeView(app){const tot=totalStars(),N=T.length;
 function topicView(app){const i=TI[view.id],t=T[i],p=tp(t.id),tab=view.tab||'learn',N=T.length;
   const STEPS=[['learn','Learn'],['try','Try it'],['check','Check']];
   app.innerHTML=`<div class="crumb"><button id="bk">🗺️ Map</button> › Topic ${i+1} of ${N}</div>
-   <div class="thead"><span class="ic">${t.ic}</span><h1 style="margin:0">${t.title}</h1></div>
-   <div class="big"><span class="bl">BIG IDEA</span><span>${t.big}</span></div>
+   <div class="thead"><span class="ic">${t.ic}</span><h1 style="margin:0">${t.title}${L(LO[t.id+'-title'])}</h1></div>
+   <div class="big"><span class="bl">BIG IDEA</span><span style="flex:1">${t.big}${L(LO[t.id+'-big'])}</span>${SAY(t.id+'-big')}</div>
    <div class="stepper2" role="tablist">${STEPS.map(([k,l],n)=>`${n?'<span class="ln"></span>':''}<button role="tab" data-tab="${k}" class="${tab===k?'on':''}${p[k]&&tab!==k?' ok':''}" aria-selected="${tab===k}"><span class="dot">${p[k]&&tab!==k?'✓':n+1}</span>${l}</button>`).join('')}</div>
    <div id="tb"></div>`;
   $('#bk').onclick=()=>go({name:'home'});
   $$('[data-tab]').forEach(b=>b.onclick=()=>go({name:'topic',id:t.id,tab:b.dataset.tab}));
   const tb=$('#tb');
-  if(tab==='learn'){tb.innerHTML=`<p class="lead">Read the cards in order. Press 🔊 to hear a card.</p><div class="cards2">${t.learn.map(([pic,h,txt],n)=>`<div class="lc2"><span class="pic">${pic}<i>${n+1}</i></span><div class="hrow"><h3>${h}</h3>${SAY(h+'. '+plain(txt))}</div><div class="tx">${txt}</div></div>`).join('')}</div>
+  if(tab==='learn'){tb.innerHTML=`<div class="leadrow"><p class="lead">Read the cards in order. Press 🔊 to hear a card.${L(LO['ui-learn'])}</p></div><div class="cards2">${t.learn.map(([pic,h,txt],n)=>{const id=`${t.id}-L${n}`,lo=LQ(id);return `<div class="lc2"><span class="pic">${pic}<i>${n+1}</i></span><div class="hrow"><h3>${h}${L(lo[0])}</h3></div><div class="arow">${SAY(id)}</div><div class="tx">${txt}${L(lo[1])}</div></div>`}).join('')}</div>
      <div class="bottomnav"><span class="muted small">Step 1 of 3</span><button class="btn" id="nx">Next: Try it →</button></div>`;
     $('#nx').onclick=()=>{star(t.id,'learn');go({name:'topic',id:t.id,tab:'try'})}}
   if(tab==='try'){tb.innerHTML=`<div id="act"></div><div class="bottomnav"><span class="muted small" id="trystate">${p.try?'Step 2 of 3 · Done ✅':'Step 2 of 3 · Finish the activity to go on'}</span><button class="btn" id="nx2" ${p.try?'':'disabled'}>Next: Check →</button></div>`;
@@ -451,7 +476,6 @@ function topicView(app){const i=TI[view.id],t=T[i],p=tp(t.id),tab=view.tab||'lea
   if(tab==='check')quiz(tb,t.check,{onDone:(sc,n)=>{if(sc===n)star(t.id,'check')},end:(sc,n)=>`<h2>${sc===n?'🌟 Perfect!':'Good try!'} You got ${sc} out of ${n}.</h2><p class="muted">${sc===n?'You earned the Check star.':'Get them all right first time to earn the star. Read the Learn cards again, then retry.'}</p>
      <div class="bottomnav"><button class="btn2" data-again>Try the check again</button>${i<N-1?`<button class="btn" data-nextt>Next topic: ${T[i+1].title} →</button>`:'<button class="btn" data-fin>Go to the Final challenge →</button>'}</div>`,
      wire:el=>{const a=el.querySelector('[data-again]');a&&(a.onclick=()=>go({name:'topic',id:t.id,tab:'check'}));const n=el.querySelector('[data-nextt]');n&&(n.onclick=()=>go({name:'topic',id:T[i+1].id,tab:'learn'}));const f=el.querySelector('[data-fin]');f&&(f.onclick=()=>go({name:'final'}))}});
-  $$('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(decodeURIComponent(b.dataset.say))});
 }
 
 /* ---------- quiz engine ---------- */
@@ -459,16 +483,15 @@ function quiz(el,qs,o){let i=0,sc=0;
   function show(){if(i>=qs.length){o.onDone&&o.onDone(sc,qs.length);el.innerHTML=`<div class="panel">${o.end(sc,qs.length)}</div>`;o.wire&&o.wire(el);updStars();return}
     const q=qs[i];let tries=0;const ord=q.keep?q.o.map((_,k)=>k):shuffle(q.o.map((_,k)=>k));
     el.innerHTML=`<div class="panel">${o.head?o.head(i,sc):''}<div class="qprog">${qs.map((_,k)=>`<i class="${k<i?'done':k===i?'cur':''}"></i>`).join('')}</div>
-     <div class="row" style="justify-content:space-between"><span class="muted small">Question ${i+1} of ${qs.length}</span>${SAY(q.p+'. '+(q.v?plain(q.v)+'. ':'')+ord.map((k,n)=>'Answer '+(n+1)+': '+plain(q.o[k])).join('. '))}</div>
-     <h2 class="q">${q.p}</h2>${q.v?`<div style="margin:8px 0">${q.v}</div>`:''}
-     <div class="opts">${ord.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div>
+     <div class="row" style="justify-content:space-between"><span class="muted small">Question ${i+1} of ${qs.length}</span>${SAY(q.id)}</div>
+     <h2 class="q">${q.p}${L(LQ(q.id)[0])}</h2>${q.v?`<div style="margin:8px 0">${q.v}</div>`:''}
+     <div class="opts">${ord.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}${LQ(q.id)[1]?L(LQ(q.id)[1][k],'sm'):''}</button>`).join('')}</div>
      <div class="fb" id="fb" aria-live="polite"></div><div class="bottomnav" id="qn" style="display:none;justify-content:flex-end"><button class="btn" id="qnext">${i===qs.length-1?'See my result':'Next question'} →</button></div></div>`;
-    $$('#app [data-say]').forEach(b=>b.onclick=()=>speak(decodeURIComponent(b.dataset.say)));
     $$('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,fb=$('#fb');tries++;
-      if(k===q.a){b.classList.add('right');if(tries===1){sc++;o.onRight&&o.onRight(b)}else o.onWrong&&o.onWrong();fb.className='fb on good';fb.innerHTML=`<b>✅ ${tries===1?'Correct!':'Yes, that\'s it.'}</b> ${q.why}`;$$('.opt').forEach(x=>x.disabled=true);$('#qn').style.display='flex';$('#qnext').focus()}
+      if(k===q.a){b.classList.add('right');if(tries===1){sc++;o.onRight&&o.onRight(b)}else o.onWrong&&o.onWrong();fb.className='fb on good';const ok=tries===1?'Correct!':"Yes, that's it.";fb.innerHTML=`<b>✅ ${ok}</b> ${q.why} ${SAY(q.wid)}${L(LOW[ok]+' '+LO[q.wid])}`;$$('.opt').forEach(x=>x.disabled=true);$('#qn').style.display='flex';$('#qnext').focus()}
       else{b.classList.add('wrong');b.disabled=true;fb.className='fb on bad';
-        if(tries>=2){const r=$(`.opt[data-k="${q.a}"]`);r.classList.add('right');fb.innerHTML=`<b>The answer is shown in green.</b> ${q.why}`;$$('.opt').forEach(x=>x.disabled=true);$('#qn').style.display='flex';o.onWrong&&o.onWrong()}
-        else fb.innerHTML='<b>Not quite.</b> Have another go.'}});
+        if(tries>=2){const r=$(`.opt[data-k="${q.a}"]`);r.classList.add('right');fb.innerHTML=`<b>The answer is shown in green.</b> ${q.why} ${SAY(q.wid)}${L(LOW['The answer is shown in green.']+' '+LO[q.wid])}`;$$('.opt').forEach(x=>x.disabled=true);$('#qn').style.display='flex';o.onWrong&&o.onWrong()}
+        else fb.innerHTML='<b>Not quite.</b> Have another go.'+L('ຍັງບໍ່ຖືກ. ລອງອີກເທື່ອໜຶ່ງ.')}});
     $('#qnext').onclick=()=>{i++;show()}}
   show()}
 function burst(el){const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='burst';d.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top}px;z-index:20`;
@@ -477,9 +500,9 @@ function burst(el){const r=el.getBoundingClientRect();const d=document.createEle
 /* ---------- activities ---------- */
 const ACT={
  sort(el,t,done){const a=t.tryIt;let sel=null,left=shuffle(a.items.map((x,i)=>i)),placed={};
-  function draw(){el.innerHTML=`<div class="panel"><h2>${a.title}</h2><p class="muted">${a.intro}</p>
-    <div class="pool">${left.map(i=>`<button class="chip${sel===i?' sel':''}" data-i="${i}" aria-pressed="${sel===i}">${a.items[i][0]}</button>`).join('')||'<span class="muted">All sorted! 🎉</span>'}</div>
-    <div class="bins">${a.bins.map(([k,l])=>`<button class="bin${sel!==null?' ready':''}" data-bin="${k}"><span class="bh">${l}</span><span class="in">${(placed[k]||[]).map(i=>`<span>${a.items[i][0]}</span>`).join('')}</span></button>`).join('')}</div>
+  function draw(){el.innerHTML=`<div class="panel">${a.aid?HEAD(a.title,a.intro,a.aid):`<h2>${a.title}</h2><p class="muted">${a.intro}</p>`}
+    <div class="pool">${left.map(i=>`<button class="chip${sel===i?' sel':''}" data-i="${i}" aria-pressed="${sel===i}">${a.items[i][0]}${LW(a.items[i][0])}</button>`).join('')||'<span class="muted">All sorted! 🎉</span>'}</div>
+    <div class="bins">${a.bins.map(([k,l])=>`<button class="bin${sel!==null?' ready':''}" data-bin="${k}"><span class="bh">${l}${LW(l)}</span><span class="in">${(placed[k]||[]).map(i=>`<span>${a.items[i][0]}</span>`).join('')}</span></button>`).join('')}</div>
     <div class="msg" aria-live="polite"></div></div>`;
    el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()});
    el.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{const m=el.querySelector('.msg');if(sel===null){m.className='msg bad';m.textContent='First tap a card at the top.';return}
@@ -487,9 +510,9 @@ const ACT={
      else{m.className='msg bad';m.textContent='Not that one. Think again!'}})}
   draw()},
  order(el,t,done){const a=t.tryIt;let pool=shuffle(a.items.map((x,i)=>i)),got=[];
-  function draw(chk){el.innerHTML=`<div class="panel"><h2>${a.title}</h2><p class="muted">${a.intro} Tap a placed step to take it back.</p>
-    <div class="two"><div class="slots">${a.items.map((_,n)=>{const x=got[n];const st=chk&&x!==undefined?(x===n?' ok':' no'):'';return `<div class="slot${x!==undefined?' full':''}${st}"><span class="num">${n+1}</span>${x!==undefined?`<button class="link" style="text-decoration:none;color:inherit" data-back="${n}">${a.items[x]}</button>`:''}</div>`}).join('')}</div>
-    <div><div class="pool" style="flex-direction:column;align-items:stretch">${pool.map(i=>`<button class="chip" data-i="${i}" ${got.includes(i)?'disabled style="opacity:.3"':''}>${a.items[i]}</button>`).join('')}</div>
+  function draw(chk){el.innerHTML=`<div class="panel">${HEAD(a.title,a.intro+' Tap a placed step to take it back.',a.aid)}
+    <div class="two"><div class="slots">${a.items.map((_,n)=>{const x=got[n];const st=chk&&x!==undefined?(x===n?' ok':' no'):'';return `<div class="slot${x!==undefined?' full':''}${st}"><span class="num">${n+1}</span>${x!==undefined?`<button class="link" style="text-decoration:none;color:inherit" data-back="${n}">${a.items[x]}${LW(a.items[x])}</button>`:''}</div>`}).join('')}</div>
+    <div><div class="pool" style="flex-direction:column;align-items:stretch">${pool.map(i=>`<button class="chip" data-i="${i}" ${got.includes(i)?'disabled style="opacity:.3"':''}>${a.items[i]}${LW(a.items[i])}</button>`).join('')}</div>
     <div class="row"><button class="btn" id="ck" ${got.length<a.items.length?'disabled':''}>Check my order</button><button class="link" id="clr">Clear</button></div><div class="msg" id="om" aria-live="polite"></div></div></div></div>`;
    $$('.chip[data-i]').forEach(b=>b.onclick=()=>{got.push(+b.dataset.i);draw()});
    $$('[data-back]').forEach(b=>b.onclick=()=>{got.splice(+b.dataset.back,1);draw()});
@@ -501,7 +524,7 @@ const ACT={
    {k:'space',btn:'␣ Space key',s:[H(`when ${V('space')} key pressed`,'s0'),K('mo',`turn ↻ ${V(180)} degrees`,'s1')]},
    {k:'click',btn:'👆 Click the cat',s:[H('when this sprite clicked','c0'),SAYB('Meow!','c1'),K('lo','next costume','c2')]}];
   const did=new Set();
-  el.innerHTML=`<div class="panel"><h2>Which event starts which script?</h2><p class="muted">Press each button. Watch which script lights up and what the cat does.</p>
+  el.innerHTML=`<div class="panel">${HEAD('Which event starts which script?','Press each button. Watch which script lights up and what the cat does.','scratch-try')}
    <div class="two"><div><div class="stage" id="stg"><span class="cat" id="cat" role="img" aria-label="cat">🐱</span></div>
     <div class="ctrl">${sc.map(x=>`<button data-ev="${x.k}">${x.btn}</button>`).join('')}<button data-ev="reset">↺ Reset</button></div></div>
     <div style="display:flex;flex-direction:column;gap:12px">${sc.map(x=>`<div>${scr(x.s)}</div>`).join('')}</div></div>
@@ -516,7 +539,7 @@ const ACT={
     did.add(k);const m=$('#gm');if(did.size>=3){m.className='msg good';m.textContent='🎉 You found all 3 events! Each event starts its own script.';done()}else m.textContent=`Events found: ${did.size} of 3`};
   $$('[data-ev]').forEach(b=>b.onclick=()=>run(b.dataset.ev));cat.onclick=()=>run('click')},
  draw(el,t,done){let rep=4,turn=90;const goals=[['Square',4,90],['Triangle',3,120],['Hexagon',6,60],['Star (hard!)',5,144]];const hit=new Set(store.get('draw',[]));
-  el.innerHTML=`<div class="panel"><h2>Shape drawer ✏️</h2><p class="muted">Choose how many times to repeat and how far to turn. Then press Run. Remember: <b>sides × turn = 360</b>.</p>
+  el.innerHTML=`<div class="panel">${HEAD('Shape drawer ✏️','Choose how many times to repeat and how far to turn. Then press Run. Remember: <b>sides × turn = 360</b>.','loops-try')}
    <div class="two"><div><canvas id="draw" width="420" height="320" aria-label="Drawing area"></canvas></div>
    <div><div id="code"></div>
     <p style="margin-top:12px"><b>Repeat</b> <span class="stepper"><button id="rm" aria-label="Fewer">−</button><b id="rv">4</b><button id="rp" aria-label="More">+</button></span></p>
@@ -536,7 +559,7 @@ const ACT={
       else{m.className='msg';m.textContent=`${rep} × ${turn} = ${tot}. ${tot%360===0?'It closes up!':'It does not close: try to make 360.'}`}
       if(hit.size>=3)done()}}},
  vars(el,t,done){let score=0;const tg=[[3,'Make the score 3'],[0,'Make the score 0'],[7,'Make the score 7']];let gi=0;const log=[];
-  el.innerHTML=`<div class="panel"><h2>The score box 📦</h2><p class="muted">Press the blocks to change the box. Reach each target.</p>
+  el.innerHTML=`<div class="panel">${HEAD('The score box 📦','Press the blocks to change the box. Reach each target.','vars-try')}
    <div class="two"><div style="text-align:center"><div class="vbox"><span class="lab">score</span><span class="val" id="val">0</span></div><p class="log" id="log"></p></div>
    <div><p><b id="goal"></b></p><div class="pool" style="flex-direction:column;align-items:flex-start">
     <button class="chip" data-op="s0">${scr([SETV('score',0)])}</button><button class="chip" data-op="s5">${scr([SETV('score',5)])}</button>
@@ -546,7 +569,7 @@ const ACT={
   upd();$$('[data-op]').forEach(b=>b.onclick=()=>{const op=b.dataset.op;if(op==='s0')score=0;if(op==='s5')score=5;if(op==='c1')score++;if(op==='cm1')score--;log.push(op[0]==='s'?'set '+score:(op==='c1'?'+1':'-1'));
     const m=$('#vm');m.textContent='';if(gi<tg.length&&score===tg[gi][0]){m.className='msg good';m.textContent='✅ Target reached!';gi++;burst(m);if(gi>=tg.length){m.textContent='🎉 All done! Set replaces the value. Change adds to it.';done()}}upd()})},
  input(el,t,done){let score=0,lives=3,stage=0;const steps=new Set();
-  el.innerHTML=`<div class="panel"><h2>Talk to Robo 🤖</h2><p class="muted">Type answers and watch which blocks run.</p>
+  el.innerHTML=`<div class="panel">${HEAD('Talk to Robo 🤖','Type answers and watch which blocks run.','input-try')}
    <div class="two"><div><span class="mon">score <b id="ms">0</b></span><span class="mon">lives <b id="ml">3</b></span>
     <div class="robot"><span class="face" id="face">🤖</span><div class="sp" id="sp">What is your name?</div></div>
     <div class="field" id="fa"><label for="ans" id="al">Your name</label><input id="ans" autocomplete="off" placeholder="e.g. Nok"><div class="em">Type something first.</div></div>
@@ -561,16 +584,16 @@ const ACT={
       $('#ans').value='';if(steps.has('right')&&steps.has('wrong')){m.className='msg good';m.textContent='🎉 You saw both paths of if then else!';done()}}};
   $('#ans').onkeydown=e=>{if(e.key==='Enter')$('#go').click()}},
  safe(el,t,done){const parts={a:0,b:0,c:0};const fin=()=>{if(parts.a&&parts.b&&parts.c)done()};
-  el.innerHTML=`<div class="panel"><h2>1. Deleted is not gone 📸</h2><p class="muted">Sam posted a silly photo. Two friends took screenshots and one shared it. Press Delete.</p>
+  el.innerHTML=`<div class="panel">${HEAD('1. Deleted is not gone 📸','Sam posted a silly photo. Two friends took screenshots and one shared it. Press Delete.','safe-try1')}
    <div class="copies"><span class="copy" id="orig">📸 Sam's post</span><span class="copy">📱 Mia's screenshot</span><span class="copy">📱 Ben's screenshot</span><span class="copy">🔁 Shared to a group</span></div>
    <button class="btn2" id="del">🗑️ Delete Sam's post</button><div class="msg" id="m1" aria-live="polite"></div></div>
    <div class="panel" id="sa"></div>
-   <div class="panel"><h2>3. Build a passphrase 🔑</h2><p class="muted">Practise only. Never use these for real accounts. Tap 3 random words.</p>
+   <div class="panel">${HEAD('3. Build a passphrase 🔑','Practise only. Never use these for real accounts. Tap 3 random words.','safe-try3')}
     <div class="pool">${['pizza','moon','rocket','purple','tiger','noodle','cloud','jump','banana'].map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join('')}</div>
     <div class="pp" id="pp" aria-live="polite"></div><div class="meter"><i id="mt" style="width:0"></i></div><p class="small" id="pm"></p><button class="link" id="pclr">Start again</button>
     <p class="small muted">Compare: <code>sam2014</code> is short and about you, so it is weak.</p></div>`;
   $('#del').onclick=()=>{$('#orig').classList.add('gone');const m=$('#m1');m.className='msg';m.textContent='Sam\'s post is gone... but 3 copies are still out there! Think before you post.';parts.a=1;fin()};
-  const sa=$('#sa');const sub={tryIt:{title:'2. Know, have or are? 🧠📱👆',intro:'Tap a lock, then tap the right box.',bins:[['k','🧠 Know (in your head)'],['h','📱 Have (in your hand)'],['a','👆 Are (part of you)']],
+  const sa=$('#sa');const sub={tryIt:{aid:'safe-try2',title:'2. Know, have or are? 🧠📱👆',intro:'Tap a lock, then tap the right box.',bins:[['k','🧠 Know (in your head)'],['h','📱 Have (in your hand)'],['a','👆 Are (part of you)']],
     items:[['Password','k'],['PIN','k'],['Phone code','h'],['Key card','h'],['Fingerprint','a'],['Face scan','a']]}};
   ACT.sort(sa,sub,()=>{parts.b=1;fin()});
   let ws=[];const pd=()=>{$('#pp').textContent=ws.join('-')||' ';const len=ws.join('-').length;const pc=Math.min(100,len*6);$('#mt').style.width=pc+'%';$('#mt').style.background=ws.length>=3?'#4f7d5a':ws.length===2?'#e9c46a':'#b4534b';
@@ -580,22 +603,21 @@ const ACT={
 };
 
 /* ---------- flashcards ---------- */
-const FC=[];T.forEach(t=>t.learn.forEach(([pic,h,txt])=>FC.push({t:t.id,pic,h,txt})));
+const FC=[];T.forEach(t=>t.learn.forEach(([pic,h,txt],n)=>FC.push({t:t.id,pic,h,txt,id:`${t.id}-L${n}`})));
 function cardsView(app){let filt=store.get('fcf','all'),known=new Set(store.get('known',[]));let deck=[],i=0;
   const build=()=>{deck=FC.map((c,k)=>k).filter(k=>filt==='all'||FC[k].t===filt);const nk=deck.filter(k=>!known.has(k));deck=nk.length?shuffle(nk):shuffle(deck);i=0};build();
   function draw(){const k=deck[i],c=FC[k],t=T[TI[c.t]];
-   app.innerHTML=`<section class="panel"><h1>🃏 Flashcards</h1><p class="lead">Look at the picture and word. Say what it means. Then tap the card to flip it.</p>
+   app.innerHTML=`<section class="panel"><h1>🃏 Flashcards</h1><div class="leadrow"><p class="lead">Look at the picture and word. Say what it means. Then tap the card to flip it.${L(LO['ui-cards'])}</p></div>
     <div class="filters">${[['all','All topics'],...T.map(t=>[t.id,t.ic+' '+t.title])].map(([v,l])=>`<button data-f="${v}" class="${filt===v?'on':''}">${l}</button>`).join('')}</div>
     <p class="small muted" style="margin-top:10px">I know <b>${[...known].filter(x=>filt==='all'||FC[x].t===filt).length}</b> of <b>${FC.filter(x=>filt==='all'||x.t===filt).length}</b> cards</p>
-    <div class="fc" id="fc"><div class="inner" role="button" tabindex="0" aria-label="Flip the card"><div class="face"><span class="big">${c.pic}</span><span class="w">${c.h}</span><span class="muted small">${t.title} · Tap to flip</span></div>
-     <div class="face back"><span class="w" style="font-size:1.2em">${c.h}</span><div>${c.txt}</div></div></div></div>
-    <div class="row" style="justify-content:center">${SAY(c.h+'. '+plain(c.txt))}<button class="btn2" id="nk">🔁 Not yet</button><button class="btn" id="kn">✅ I know it</button></div>
+    <div class="fc" id="fc"><div class="inner" role="button" tabindex="0" aria-label="Flip the card"><div class="face"><span class="big">${c.pic}</span><span class="w">${c.h}${L(LQ(c.id)[0])}</span><span class="muted small">${t.title} · Tap to flip</span></div>
+     <div class="face back"><span class="w" style="font-size:1.2em">${c.h}</span><div>${c.txt}${L(LQ(c.id)[1],'sm')}</div></div></div></div>
+    <div class="row" style="justify-content:center">${SAY(c.id)}<button class="btn2" id="nk">🔁 Not yet</button><button class="btn" id="kn">✅ I know it</button></div>
     <p class="small muted" style="text-align:center">Card ${i+1} of ${deck.length}</p></section>`;
    const f=$('#fc');const fl=()=>f.classList.toggle('flip');f.querySelector('.inner').onclick=fl;f.querySelector('.inner').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl()}};
    $$('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;store.set('fcf',filt);build();draw()});
    $('#kn').onclick=()=>{known.add(k);store.set('known',[...known]);i++;if(i>=deck.length)build();draw()};
-   $('#nk').onclick=()=>{known.delete(k);store.set('known',[...known]);deck.push(k);i++;draw()};
-   $$('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(decodeURIComponent(b.dataset.say))})}
+   $('#nk').onclick=()=>{known.delete(k);store.set('known',[...known]);deck.push(k);i++;draw()};}
   draw()}
 
 /* ---------- final challenge ---------- */
@@ -610,8 +632,9 @@ const EXTRA=[
  {t:'design',p:'Which one is a REQUIREMENT for our game?',o:['Uses ask and answer','Playable in 2 minutes','Teach Year 3'],a:0,why:'Requirements are what the game must have.'},
  {t:'scratch',p:'A sprite is...',o:['A character in Scratch','The background','A sound'],a:0,why:'A sprite is a character. The backdrop is the background.'},
 ];
+EXTRA.forEach((q,n)=>{q.id='X'+n;q.wid='XW'+n});
 function finalView(app){const pool=shuffle(T.flatMap(t=>t.check.map(q=>({...q,t:t.id}))).concat(EXTRA)).slice(0,15);let streak=0,best=0;const miss={};
-  app.innerHTML=`<section class="panel"><h1>🏆 Final challenge</h1><p class="lead">15 mixed questions from all 7 topics. Get it right first time to grow your streak 🔥.</p></section><div id="fq"></div>`;
+  app.innerHTML=`<section class="panel"><h1>🏆 Final challenge</h1><div class="leadrow"><p class="lead">15 mixed questions from all 7 topics. Get it right first time to grow your streak 🔥.${L(LO['ui-final'])}</p>${SAY('ui-final')}</div></section><div id="fq"></div>`;
   quiz($('#fq'),pool,{head:(i,sc)=>`<div class="row" style="justify-content:space-between"><span class="streak" id="stk">🔥 Streak: ${streak}</span><span class="muted small">Score: ${sc}</span></div>`,
    onRight:b=>{streak++;best=Math.max(best,streak);$('#stk').textContent='🔥 Streak: '+streak;burst(b)},
    onWrong:()=>{streak=0;const q=pool[[...$$('.qprog i')].findIndex(x=>x.classList.contains('cur'))];if(q)miss[q.t]=(miss[q.t]||0)+1;$('#stk').textContent='🔥 Streak: 0'},
@@ -624,7 +647,9 @@ function finalView(app){const pool=shuffle(T.flatMap(t=>t.check.map(q=>({...q,t:
 
 /* ---------- tools ---------- */
 const fs0=store.get('fs','0');const applyFs=v=>{document.body.classList.remove('fs1','fs2');if(v!=='0')document.body.classList.add('fs'+v);$$('#fsz button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
-applyFs(fs0);$$('#fsz button').forEach(b=>b.onclick=()=>{store.set('fs',b.dataset.v);applyFs(b.dataset.v)});
+applyFs(fs0);
+const applyLang=()=>{document.documentElement.classList.toggle('mode-lao',LANG==='lo');$$('#lang button').forEach(b=>{b.classList.toggle('on',b.dataset.l===LANG);b.setAttribute('aria-pressed',b.dataset.l===LANG)})};
+applyLang();$$('#lang button').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;store.set('lang',LANG);applyLang();stopAudio();render()});$$('#fsz button').forEach(b=>b.onclick=()=>{store.set('fs',b.dataset.v);applyFs(b.dataset.v)});
 const sv=store.get('view',null);if(sv&&(sv.name!=='topic'||TI[sv.id]!==undefined))view=sv;
 render();
 })();
