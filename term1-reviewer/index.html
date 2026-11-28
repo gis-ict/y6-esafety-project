@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Y6 Term 1 Reviewer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#26302a;--muted:#5d6a61;--line:#e1e6de;--card:#ffffff;--page:#f8f7f1;
+  --green:#4f7d5a;--green-d:#3b6146;--green-l:#e6efe7;--sun:#e9c46a;--sun-l:#fbf3dc;--red:#b4534b;--red-l:#f8e9e7;
+  --ev:#e6b83d;--mo:#5a8fd6;--lo:#8a73cc;--co:#e6a23c;--se:#5aa6c4;--va:#e38a3a;--op:#5fae6a;
+  --fs:19px;--tc:#4f7d5a;--tl:#e6efe7;
+}
+body.fs1{--fs:22px}body.fs2{--fs:25px}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--page);color:var(--ink);font:var(--fs)/1.55 "Atkinson Hyperlegible",Verdana,Tahoma,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+img,svg,canvas{max-width:100%}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+.hd{max-width:1100px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;white-space:nowrap;background:none;border:0;padding:0}
+.brand .logo{width:38px;height:38px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px}
+nav.main{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+nav.main button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:5px 12px;font-size:16px}
+nav.main button.on{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.stars{font-weight:700;font-size:16px;white-space:nowrap}
+.tools{max-width:1100px;margin:0 auto;padding:0 16px 8px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:15px}
+.tools .lbl{color:var(--muted);margin-right:4px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;vertical-align:middle}
+.seg button{border:0;background:var(--card);padding:3px 11px;font-size:15px}
+.seg button.on{background:var(--green-l);font-weight:700}
+
+main{max-width:1100px;margin:0 auto;padding:16px 16px 60px}
+h1{font-size:1.6em;line-height:1.25;margin:4px 0 6px}
+h2{font-size:1.25em;line-height:1.3;margin:0 0 8px}
+h3{font-size:1.05em;margin:0 0 4px}
+p{margin:6px 0}
+.lead{color:var(--muted);margin:0 0 16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.muted{color:var(--muted)}
+.small{font-size:.85em}
+
+/* buttons */
+.btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:11px 22px;font-weight:700}
+.btn:hover{background:var(--green-d)}
+.btn:disabled{opacity:.4;cursor:default}
+.btn2{background:transparent;border:2px solid var(--green);color:var(--green-d);border-radius:12px;padding:9px 18px;font-weight:700}
+.link{background:none;border:0;color:var(--green-d);text-decoration:underline;padding:4px 0}
+.say{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:15px;vertical-align:middle}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* home map */
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:center}
+.bar{height:14px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .4s}
+.tiles{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tile{display:flex;flex-direction:column;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-left:8px solid var(--c);border-radius:16px;padding:14px 16px;min-height:150px;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.tile .ic{font-size:2em;line-height:1}
+.tile .n{font-size:14px;color:var(--muted)}
+.tile b{font-size:1.05em}
+.tile .st{margin-top:auto;font-size:15px}
+.extra{display:grid;gap:14px;grid-template-columns:1fr 1fr;margin-top:14px}
+.extra .tile{border-left-color:var(--sun);min-height:auto}
+
+/* topic */
+.thead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.thead .ic{width:56px;height:56px;border-radius:16px;background:var(--tl);display:grid;place-items:center;font-size:30px;flex:0 0 auto}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 16px;font-weight:700}
+.tabs button.on{border-color:var(--tc);background:var(--tl)}
+.tabs button .ok{color:var(--green)}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.lc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.lc .pic{font-size:2.2em;line-height:1.1}
+.lc .kw{display:inline-block;background:var(--tl);border-radius:8px;padding:0 8px;font-weight:700}
+.next{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+/* scratch blocks */
+.scr{display:inline-flex;flex-direction:column;gap:2px;font-size:.78em;max-width:100%}
+.b{display:inline-block;color:#fff;border-radius:6px;padding:4px 10px;font-weight:700;width:max-content;max-width:100%;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15);transition:box-shadow .2s,transform .2s}
+.b.hat{border-radius:14px 14px 6px 6px;padding-top:7px}
+.ev{background:var(--ev);color:#3a2c00}.mo{background:var(--mo)}.lo{background:var(--lo)}.co{background:var(--co);color:#3a2700}.va{background:var(--va)}.se{background:var(--se)}
+.v{background:#fff;color:#333;border-radius:999px;padding:0 8px;margin:0 2px}
+.o{background:var(--op);color:#fff;border-radius:999px;padding:1px 8px;margin:0 2px}
+.s{background:var(--se);color:#fff;border-radius:999px;padding:0 8px;margin:0 2px}
+.vr{background:var(--va);color:#fff;border-radius:999px;padding:0 8px;margin:0 2px}
+.cb{display:inline-flex;flex-direction:column;border-radius:6px;background:var(--co);color:#3a2700;font-weight:700;width:max-content;max-width:100%}
+.cb .arm{padding:4px 10px}
+.cb .mouth{margin-left:16px;background:var(--card);border-radius:6px 0 0 6px;padding:4px 6px;display:flex;flex-direction:column;gap:2px;min-height:28px}
+.cb .bottom{height:13px}
+.hot{box-shadow:0 0 0 4px var(--sun)!important;transform:translateX(4px)}
+
+/* options & feedback */
+.q{margin-bottom:6px}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:10px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:56px}
+.opt:hover:not(:disabled){border-color:#b9c9bc}
+.opt.right{border-color:var(--green);background:var(--green-l)}
+.opt.wrong{border-color:var(--red);background:var(--red-l)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;border-radius:12px;padding:10px 14px;display:none}
+.fb.on{display:block}
+.fb.good{background:var(--green-l)}
+.fb.bad{background:var(--red-l)}
+.qprog{display:flex;gap:6px;margin:6px 0 12px}
+.qprog i{width:26px;height:8px;border-radius:999px;background:var(--line)}
+.qprog i.done{background:var(--green)}
+.qprog i.cur{background:var(--sun)}
+
+/* sort & match & order */
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 14px;text-align:left}
+.chip.sel{border-color:var(--tc);background:var(--tl);font-weight:700}
+.chip.ok{border-color:var(--green);background:var(--green-l)}
+.chip.no{border-color:var(--red);background:var(--red-l)}
+.bins{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.bin{border:2px dashed #c9d3c6;border-radius:16px;padding:12px;min-height:110px;background:var(--card);text-align:left;display:flex;flex-direction:column;gap:8px}
+.bin.ready{border-color:var(--tc);background:var(--tl)}
+.bin .bh{font-weight:700}
+.bin .in{display:flex;flex-wrap:wrap;gap:6px}
+.bin .in span{background:var(--green-l);border-radius:10px;padding:3px 10px;font-size:.88em}
+.msg{margin-top:10px;font-weight:700;min-height:1.4em}
+.msg.good{color:var(--green-d)}.msg.bad{color:var(--red)}
+.slots{display:grid;gap:8px;margin-bottom:12px}
+.slot{display:flex;align-items:center;gap:10px;min-height:48px;border:2px dashed var(--line);border-radius:12px;padding:6px 10px;background:var(--card)}
+.slot .num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--tl);display:grid;place-items:center;font-weight:700;font-size:14px}
+.slot.full{border-style:solid;border-color:var(--tc)}
+.slot.ok{border-color:var(--green);background:var(--green-l)}
+.slot.no{border-color:var(--red);background:var(--red-l)}
+
+/* shapes */
+.shape{display:inline-grid;place-items:center;width:96px;height:52px;border:3px solid var(--ink);background:var(--card);font-size:14px;font-weight:700}
+.shape.oval{border-radius:999px}.shape.rect{border-radius:4px}
+.shape.dia{width:56px;height:56px;transform:rotate(45deg);margin:8px 20px}
+.shape.dia span{transform:rotate(-45deg)}
+
+/* activity widgets */
+.two{display:grid;gap:16px;grid-template-columns:1fr 1fr;align-items:start}
+.stage{position:relative;height:220px;border-radius:14px;background:linear-gradient(#dff0f7,#eef7ef);border:1px solid var(--line);overflow:hidden}
+.cat{position:absolute;left:40px;top:90px;font-size:56px;transition:left .5s,top .5s,transform .5s}
+.bubble{position:absolute;background:#fff;border:2px solid #c9d3c6;border-radius:14px;padding:4px 10px;font-weight:700;font-size:16px;white-space:nowrap}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.ctrl button{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font-weight:700}
+canvas#draw{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:14px}
+.stepper{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.stepper button{border:0;background:var(--card);width:44px;height:44px;font-size:22px;font-weight:700}
+.stepper b{min-width:44px;text-align:center}
+.goal{display:flex;align-items:center;gap:8px;padding:4px 0}
+.goal .tick{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+.goal.done .tick{background:var(--green);border-color:var(--green);color:#fff}
+.vbox{display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+.vbox .lab{background:var(--va);color:#fff;border-radius:8px 8px 0 0;padding:2px 14px;font-weight:700}
+.vbox .val{width:120px;height:90px;border:4px solid var(--va);border-radius:0 0 14px 14px;display:grid;place-items:center;font-size:2.4em;font-weight:700;background:#fff;transition:transform .2s}
+.vbox .val.pop{transform:scale(1.12)}
+.log{font-size:.85em;color:var(--muted);min-height:1.4em}
+.field{margin:8px 0;max-width:420px}
+.field label{display:block;font-weight:700;margin-bottom:4px}
+.field input{width:100%;border:2px solid var(--line);border-radius:12px;padding:9px 13px;background:var(--card)}
+.field input:focus{border-color:var(--green);outline:0}
+.field .em{display:none;color:var(--red);font-size:.85em;margin-top:4px}
+.field.err input{border-color:var(--red)}
+.field.err .em{display:block}
+.robot{display:flex;gap:12px;align-items:flex-end;margin:8px 0}
+.robot .face{font-size:58px;line-height:1}
+.robot .sp{background:#fff;border:2px solid #c9d3c6;border-radius:16px;padding:8px 14px;font-weight:700;min-height:44px;flex:1}
+.mon{display:inline-flex;align-items:center;gap:6px;background:#f2f2f2;border:1px solid #ccc;border-radius:6px;padding:3px 6px;font-weight:700;font-size:15px;margin-right:8px}
+.mon b{background:var(--va);color:#fff;border-radius:4px;padding:0 10px;min-width:30px;text-align:center}
+.meter{height:16px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;transition:width .3s,background .3s}
+.pp{font:700 1.3em/1.3 ui-monospace,Consolas,monospace;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 14px;min-height:52px;word-break:break-all}
+.copies{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.copy{border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff;font-weight:700;transition:opacity .4s}
+.copy.gone{opacity:.25;text-decoration:line-through}
+
+/* flashcards */
+.fc{perspective:1000px;margin:10px auto;max-width:560px}
+.fc .inner{position:relative;height:260px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.fc.flip .inner{transform:rotateY(180deg)}
+.fc .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center}
+.fc .back{transform:rotateY(180deg);background:var(--tl)}
+.fc .big{font-size:3em;line-height:1}
+.fc .w{font-size:1.6em;font-weight:700}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 12px;font-size:15px}
+.filters button.on{background:var(--green-l);border-color:var(--green);font-weight:700}
+
+/* final */
+.score{font-size:2.4em;font-weight:700;color:var(--green-d);line-height:1.1}
+.streak{font-weight:700}
+.burst{position:relative;height:0}
+.burst span{position:absolute;font-size:24px;animation:pop 1s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:760px){.hero,.two,.extra{grid-template-columns:1fr}h1{font-size:1.35em}.brand .t{display:none}header{position:static}.tools .muted{display:none}.hd{gap:8px;padding:8px 12px}nav.main button{padding:4px 9px;font-size:15px}.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.filters button{flex:0 0 auto}.fc .inner{height:230px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <button class="brand" id="home" aria-label="Go to the topic map"><span class="logo" aria-hidden="true">🧭</span><span class="t">Y6 Term 1 Reviewer</span></button>
+    <nav class="main" id="nav" aria-label="Main"></nav>
+    <span class="stars" id="starCount" aria-live="polite">⭐ 0</span>
+  </div>
+  <div class="tools">
+    <span><span class="lbl">Text size</span><span class="seg" id="fsz"><button data-v="0">A</button><button data-v="1">A+</button><button data-v="2">A++</button></span></span>
+    <span class="muted small">Tip: press 🔊 on any card to hear it.</span>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('y6rev_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('y6rev_'+k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const plain=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ').trim()};
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const vs=speechSynthesis.getVoices();const v=vs.find(v=>/en-GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+const SAY=t=>`<button class="say" data-say="${encodeURIComponent(t)}" aria-label="Read aloud">🔊</button>`;
+
+/* ---------- Scratch blocks ---------- */
+const V=x=>`<span class="v">${x}</span>`,O=(...p)=>`<span class="o">${p.join(' ')}</span>`,S=x=>`<span class="s">${x}</span>`,R=x=>`<span class="vr">${x}</span>`;
+const K=(c,t,id)=>({c,t,id}),H=(t,id)=>({c:'ev',t,hat:1,id}),C=(t,body,els,id)=>({cb:t,body,els,id});
+function rb(list){return list.map(b=>{const ida=b.id?` data-b="${b.id}"`:'';
+  if(b.cb){let h=`<div class="cb"${ida}><span class="arm">${b.cb}</span><div class="mouth">${rb(b.body)}</div>`;if(b.els)h+=`<span class="arm">else</span><div class="mouth">${rb(b.els)}</div>`;return h+'<div class="bottom"></div></div>'}
+  return `<span class="b ${b.c}${b.hat?' hat':''}"${ida}>${b.t}</span>`}).join('')}
+const scr=l=>`<div class="scr">${rb(l)}</div>`;
+const FLAG=id=>H('when green flag clicked',id);
+const SETV=(v,n,id)=>K('va',`set ${R(v)} to ${V(n)}`,id),CHG=(v,n,id)=>K('va',`change ${R(v)} by ${V(n)}`,id);
+const SAYB=(m,id)=>K('lo',`say ${V(m)}`,id),ASK=(q,id)=>K('se',`ask ${V(q)} and wait`,id);
+const shape=(k,l)=>`<span class="shape ${k}"><span>${k==='dia'?'':''}</span></span>`;
+
+/* ---------- topics ---------- */
+const T=[
+{id:'start',ic:'🤝',c:'#7a9e7e',l:'#e8f0e9',title:'Getting started',sub:'Pairs, file names and goals',
+ learn:[
+  ['🧑‍💻','Driver','The <span class="kw">Driver</span> uses the mouse and keyboard.'],
+  ['🧭','Helper','The <span class="kw">Helper</span> reads the steps, checks and gives ideas. Swap jobs often!'],
+  ['📁','File names','Save as <span class="kw">Y6_Surname_Project</span>. Example: <b>Y6_Souphansa_LoopLab</b>. Then you can find it fast.'],
+  ['🎯','Goals','Set a goal at the start. Check it at the end: did I do it?']],
+ tryIt:{type:'sort',title:'Who does what?',intro:'Tap a job, then tap Driver or Helper.',bins:[['drv','🧑‍💻 Driver'],['hlp','🧭 Helper']],
+  items:[['Clicks the green flag','drv'],['Reads the steps aloud','hlp'],['Drags the blocks','drv'],['Checks for bugs','hlp'],['Types the answer','drv'],['Gives ideas','hlp']]},
+ check:[
+  {p:'Which file name follows our rule?',o:['Y6_Souphansa_LoopLab','my game final final','Untitled-3'],a:0,why:'Y6, then your surname, then the project name, with _ between.'},
+  {p:'Who uses the mouse and keyboard?',o:['The Helper','The Driver','The teacher'],a:1,why:'The Driver drives the computer. The Helper reads and checks.'},
+  {p:'When should you check your goal?',o:['Never','At the end of the work','Only at home'],a:1,why:'Set a goal at the start, then check it at the end.'}]},
+
+{id:'algo',ic:'🗺️',c:'#6c8ebf',l:'#e7eef8',title:'Algorithms and flowcharts',sub:'Steps, shapes and bugs on paper',
+ learn:[
+  ['📝','Algorithm','An <span class="kw">algorithm</span> is a list of steps, in order, to solve a problem.'],
+  ['⬭','Start or end',`An <span class="kw">oval</span> means start or end.<br>${shape('oval')}`],
+  ['▭','A step',`A <span class="kw">rectangle</span> is one step, like "pour water".<br>${shape('rect')}`],
+  ['◇','A decision',`A <span class="kw">diamond</span> asks a yes or no question. It makes a <b>branch</b>.<br>${shape('dia')}`],
+  ['🔁','3 building blocks','<span class="kw">Sequence</span> (in order), <span class="kw">branch</span> (yes or no) and <span class="kw">loop</span> (do it again).'],
+  ['🐞','Two flowchart bugs','<b>Dead end:</b> no arrow for the NO path. <b>Runaway loop:</b> a loop that never stops.']],
+ tryIt:{type:'order',title:'Make instant noodles 🍜',intro:'Tap the steps in the right order.',items:['Start','Boil the water','Put the noodles in the bowl','Pour the water on the noodles','Wait 3 minutes','Eat! End']},
+ check:[
+  {p:'Which shape means a DECISION (yes or no)?',o:[`${shape('oval')} Oval`,`${shape('rect')} Rectangle`,`${shape('dia')} Diamond`],a:2,why:'A diamond asks a question with two paths: yes and no.'},
+  {p:'"Is the water hot? NO" has no arrow. What kind of bug is this?',o:['A dead end','A runaway loop','No bug'],a:0,why:'The NO path goes nowhere, so the robot gets stuck. That is a dead end.'},
+  {p:'What is an algorithm?',o:['A list of steps in order','A type of computer','A sound effect'],a:0,why:'An algorithm is steps in order to solve a problem.'}]},
+
+{id:'scratch',ic:'🐱',c:'#c98b5b',l:'#f7ece2',title:'Scratch basics',sub:'Sprites, events and if-then',
+ learn:[
+  ['🎭','Stage and sprites','The <span class="kw">stage</span> is where things happen. A <span class="kw">sprite</span> is a character. A <span class="kw">backdrop</span> is the background.'],
+  ['🚩','Events',`An <span class="kw">event</span> starts a script. ${scr([FLAG()])}`],
+  ['⬇️','Sequence','Blocks run from <b>top to bottom</b>, one after another.'],
+  ['❓','If-then',`An <span class="kw">if-then</span> block only runs its inside when the answer is yes. ${scr([C(`if ${O('touching edge?')} then`,[SAYB('Ouch!')])])}`],
+  ['🔮','Predict, then run','Guess what will happen <b>before</b> you click. Then run it and check!']],
+ tryIt:{type:'stage'},
+ check:[
+  {p:'Blocks in a script run...',o:['From top to bottom','From bottom to top','All at the same time'],a:0,why:'Scratch runs a script from the top block down.'},
+  {p:'Which block starts a script when you press the space key?',o:[scr([H(`when ${V('space')} key pressed`)]),scr([FLAG()]),scr([H('when this sprite clicked')])],a:0,why:'"When space key pressed" is the event for the space key.'},
+  {p:'What should you do BEFORE you click a script?',o:['Predict what will happen','Delete it','Close Scratch'],a:0,why:'Predict first, then run and check. That is how coders learn.'}]},
+
+{id:'loops',ic:'🔁',c:'#8a7fb8',l:'#eeebf7',title:'Loops and refactoring',sub:'Repeat, forever and shapes',
+ learn:[
+  ['🔢','Repeat',`<span class="kw">repeat</span> runs the inside a set number of times. ${scr([C(`repeat ${V(4)}`,[K('mo',`move ${V(100)} steps`)])])}`],
+  ['♾️','Forever',`<span class="kw">forever</span> never stops by itself. Click the red stop sign. ${scr([C('forever',[K('mo',`move ${V(2)} steps`)])])}`],
+  ['✂️','Refactoring','Turning a long chain of blocks into a short loop. The Dancer went from <b>27 blocks to 7</b>. Fewer blocks = easier to fix.'],
+  ['📐','Shapes rule','<span class="kw">sides × turn = 360</span>. Square: repeat 4, turn 90. Hexagon: repeat 6, turn 60.'],
+  ['👀','Forever + if',`Keep checking, again and again. The <b>if</b> must be <b>inside</b> the forever. ${scr([C('forever',[C(`if ${O('touching Player?')} then`,[SAYB('Caught!')])])])}`],
+  ['🐞','Guard bug','<b>repeat 40</b> stopped the Guard in the middle. Fix: use <b>forever</b>.']],
+ tryIt:{type:'draw'},
+ check:[
+  {p:'Which block never stops by itself?',o:[scr([C(`repeat ${V(10)}`,[])]),scr([C('forever',[])]),scr([K('co',`wait ${V(1)} seconds`)])],a:1,why:'Forever keeps going until you click the red stop sign.'},
+  {p:'A triangle has 3 sides. How many degrees does it turn each time?',o:['60','90','120'],a:2,why:'3 × 120 = 360.'},
+  {p:'Look at the blocks. What is the score at the end?',v:scr([SETV('score',0),C(`repeat ${V(3)}`,[CHG('score',1)]),CHG('score',10)]),o:['13','30','33'],a:0,why:'Inside the loop: +1 three times = 3. Then +10 once, outside the loop = 13.'},
+  {p:'Why is the loop version better than 27 copied blocks?',o:['Fewer places to fix','It looks more colourful','It is slower'],a:0,why:'Change one number in the loop instead of many blocks.'}]},
+
+{id:'vars',ic:'📦',c:'#d1a94f',l:'#faf2df',title:'Variables',sub:'Score, lives and tracing',
+ learn:[
+  ['📦','Variable','A <span class="kw">variable</span> is a labelled box. The <b>label</b> stays the same. The <b>value</b> inside changes.'],
+  ['🟰','Set',`<span class="kw">set</span> replaces the value. ${scr([SETV('score',0)])}`],
+  ['➕','Change',`<span class="kw">change</span> adds to the value. Use -1 to take away. ${scr([CHG('lives',-1)])}`],
+  ['🔄','Start fresh',`Put <b>set score to 0</b> under the green flag, or the score starts from the old game. ${scr([FLAG(),SETV('score',0),SETV('lives',3)])}`],
+  ['🔍','Trace','Follow the value step by step, like the envelope game. Write it down after each block.']],
+ tryIt:{type:'vars'},
+ check:[
+  {p:'Score is 5. Then "set score to 0" runs. What is the score?',o:['0','5','6'],a:0,why:'Set replaces the value, so it becomes 0.'},
+  {p:'Lives start at 3. The ghost catches you once. Which block runs?',o:[scr([CHG('lives',-1)]),scr([SETV('lives',3)]),scr([CHG('score',1)])],a:0,why:'Change lives by -1 takes one life away.'},
+  {p:'What is the score at the end?',v:scr([C(`repeat ${V(3)}`,[SETV('score',0),CHG('score',2)])]),o:['0','2','6'],a:1,why:'Each time round, the score is reset to 0 and then +2. So it ends at 2.'},
+  {p:'In the envelope game, what stays the same?',o:['The label (name)','The number inside','Nothing'],a:0,why:'The label stays. The value inside changes.'}]},
+
+{id:'input',ic:'⌨️',c:'#5b9ea6',l:'#e5f2f3',title:'User input and if/else',sub:'Ask, answer, join, broadcast',
+ learn:[
+  ['💬','Ask and wait',`Shows a box and waits for the player to type. ${scr([ASK('What is your name?')])}`],
+  ['📥','Answer',`<span class="kw">answer</span> keeps what the player typed. Only the <b>newest</b> answer.`],
+  ['🔗','Join',`<span class="kw">join</span> glues text together. ${scr([K('lo',`say ${O('join',V('Hi '),S('answer'))}`)])}`],
+  ['🔀','If then else',`Picks one of two paths. ${scr([C(`if ${O(S('answer'),'=',V('n'))} then`,[CHG('score',1)],[CHG('lives',-1)])])}`],
+  ['📨','Broadcast','<span class="kw">broadcast</span> sends a message. Every script that starts with "when I receive" it will run.']],
+ tryIt:{type:'input'},
+ check:[
+  {p:'The player types Nok. What does Scratch say?',v:scr([K('lo',`say ${O('join',V('Hi '),S('answer'))}`)]),o:['Hi Nok','Hi answer','Nok Hi'],a:0,why:'Join puts "Hi " and the answer (Nok) together.'},
+  {p:'When does the ELSE part run?',v:scr([C(`if ${O(S('answer'),'=',V('n'))} then`,[CHG('score',1)],[CHG('lives',-1)])]),o:['When the answer is NOT n','When the answer is n','Never'],a:0,why:'Else runs when the if question is false.'},
+  {p:'What does broadcast do?',o:['📨 Sends a message to start another script','🗑️ Deletes a sprite','🔊 Plays a sound'],a:0,why:'Scripts with "when I receive" that message will start.'}]},
+
+{id:'safe',ic:'🔐',c:'#c0706b',l:'#f7e9e8',title:'Footprints and locks',sub:'Privacy and security online',
+ learn:[
+  ['👣','Digital footprint','Everything you do online leaves a trail: posts, likes, searches, chats.'],
+  ['📸','Deleted is not gone','Friends can <b>screenshot</b> and share your post. Think before you post!'],
+  ['🏠','Keep info private','Your <b>address, school, phone and birthday</b> stay secret.'],
+  ['🔑','Passphrase','Use <b>3 random words</b>: <code>pizza-moon-rocket</code>. Long and random is strong.'],
+  ['🔐','Two locks (MFA)','Password <b>+</b> a code on a phone. A robber needs <b>both</b>.'],
+  ['🧠📱👆','Know, have, are','Password = <b>know</b>. Phone code = <b>have</b>. Fingerprint = <b>are</b>.'],
+  ['🚨','Tricks and strangers','Free prize pop-ups, strange links, strangers in chat: <b>stop, don\'t click, tell a grown-up</b>.']],
+ tryIt:{type:'safe'},
+ check:[
+  {p:'Sam deletes a silly photo. Is every copy gone?',o:['✅ Yes','❌ No, friends can screenshot it'],a:1,why:'Screenshots and shares stay online.'},
+  {p:'Which password is strongest?',o:['123456','sam2014','pizza-moon-rocket'],a:2,why:'Long, random words are hard to guess.'},
+  {p:'A robber knows your password. You have two locks (MFA). Can they get in?',o:['Yes','No, they also need the code on my phone'],a:1,why:'The second lock is something you have: your phone.'},
+  {p:'A free torch app wants your contacts. What do you tap?',o:['Allow','Don\'t allow'],a:1,why:'A torch does not need your contacts.'}]},
+
+{id:'design',ic:'🎮',c:'#7f9a5a',l:'#eef3e5',title:'Design project',sub:'Brief, plan, build, test',
+ learn:[
+  ['📋','Design brief','<b>Purpose:</b> why it exists. <b>Requirements:</b> what it must have. <b>Constraints:</b> the limits.'],
+  ['🖼️','Alternatives','Draw <b>two different</b> storyboard ideas. Choose the better one and say why.'],
+  ['🗺️','Plan first','Plain English steps + a flowchart labelled <b>input, variable, branch, loop</b>.'],
+  ['🏆','Win and lose','Every game needs a way to <b>win</b> and a way to <b>lose</b>.'],
+  ['🧪','Test and fix','Another pair tests it. Fix one thing. Save <b>v1</b>, then <b>v2</b>.'],
+  ['✅','Evaluate','Check your game against the brief and criteria. Write a next step.']],
+ tryIt:{type:'sort',title:'Sort the brief',intro:'Tap a note, then tap where it belongs.',bins:[['pur','🎯 Purpose'],['req','🧩 Requirement'],['con','📏 Constraint']],
+  items:[['Teach Year 3 one e-safety rule','pur'],['Uses ask and answer','req'],['Keeps a score','req'],['Playable in 2 minutes','con'],['Keyboard only','con'],['Has an if then else','req'],['Easy words for Year 3','con']]},
+ check:[
+  {p:'"Keyboard only" is a...',o:['Purpose','Requirement','Constraint'],a:2,why:'It is a limit on the design, so it is a constraint.'},
+  {p:'Why do we save v1 and v2?',o:['To show we improved it','To use more memory','Because Scratch says so'],a:0,why:'Two versions show iteration: you tested and made it better.'},
+  {p:'What should you do BEFORE building the game?',o:['Plan it: plain English and a flowchart','Paint the sprites for an hour','Nothing'],a:0,why:'Plan first, then build from the plan.'}]},
+];
+const TI={};T.forEach((t,i)=>TI[t.id]=i);
+
+
+/* ---------- progress ---------- */
+let P=store.get('p',{});
+const tp=id=>P[id]=P[id]||{learn:0,try:0,check:0};
+function star(id,k){const t=tp(id);if(!t[k]){t[k]=1;store.set('p',P);updStars()}}
+const nStars=id=>{const t=P[id]||{};return (t.learn||0)+(t.try||0)+(t.check||0)};
+function totalStars(){return T.reduce((s,t)=>s+nStars(t.id),0)+(store.get('final',0)>=12?3:store.get('final',0)>=8?2:store.get('final',0)>0?1:0)}
+function updStars(){$('#starCount').textContent='⭐ '+totalStars()+' / 27'}
+
+/* ---------- router ---------- */
+let view={name:'home'};
+const NAV=[['home','🗺️ Map'],['cards','🃏 Flashcards'],['final','🏆 Final challenge']];
+$('#nav').innerHTML=NAV.map(([k,l])=>`<button data-v="${k}">${l}</button>`).join('');
+$$('#nav button').forEach(b=>b.onclick=()=>go({name:b.dataset.v}));
+$('#home').onclick=()=>go({name:'home'});
+function go(v){try{speechSynthesis.cancel()}catch(e){}view=v;store.set('view',v);render();window.scrollTo({top:0})}
+function render(){
+  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view.name||(view.name==='topic'&&b.dataset.v==='home')));
+  const app=$('#app');
+  if(view.name==='topic'){const t=T[TI[view.id]];document.body.style.setProperty('--tc',t.c);document.body.style.setProperty('--tl',t.l)}
+  else{document.body.style.setProperty('--tc','#4f7d5a');document.body.style.setProperty('--tl','#e6efe7')}
+  if(view.name==='home')homeView(app);else if(view.name==='topic')topicView(app);else if(view.name==='cards')cardsView(app);else finalView(app);
+  $$('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(decodeURIComponent(b.dataset.say))});
+  updStars();
+}
+
+/* ---------- home ---------- */
+function homeView(app){const tot=totalStars();
+  app.innerHTML=`<section class="panel hero"><div><h1>Year 6 Digital Technologies: Term 1 review</h1>
+   <p class="lead">8 topics. Each topic has 3 parts: <b>📖 Learn</b>, <b>🛠️ Try it</b> and <b>✅ Check</b>. Each part gives you a ⭐.</p>
+   <div class="row"><button class="btn" id="cont">${tot?'Continue':'Start with topic 1'} →</button></div></div>
+   <div><p class="small muted" style="margin:0 0 6px">My stars: <b>${tot} / 27</b></p><div class="bar"><i style="width:${tot/27*100}%"></i></div>
+   <p class="small muted">Your stars save on this computer.</p></div></section>
+  <div class="tiles">${T.map((t,i)=>`<button class="tile" style="--c:${t.c}" data-t="${t.id}"><span class="ic">${t.ic}</span><span class="n">Topic ${i+1}</span><b>${t.title}</b><span class="muted small">${t.sub}</span><span class="st">${'⭐'.repeat(nStars(t.id))}${'☆'.repeat(3-nStars(t.id))}</span></button>`).join('')}</div>
+  <div class="extra"><button class="tile" data-go="cards"><span class="ic">🃏</span><b>Flashcards</b><span class="muted small">Flip the key words until you know them all.</span></button>
+   <button class="tile" data-go="final"><span class="ic">🏆</span><b>Final challenge</b><span class="muted small">15 mixed questions. Best score: ${store.get('final',0)} / 15</span></button></div>`;
+  $$('[data-t]').forEach(b=>b.onclick=()=>go({name:'topic',id:b.dataset.t,tab:'learn'}));
+  $$('[data-go]').forEach(b=>b.onclick=()=>go({name:b.dataset.go}));
+  $('#cont').onclick=()=>{const t=T.find(t=>nStars(t.id)<3)||T[0];const p=P[t.id]||{};go({name:'topic',id:t.id,tab:!p.learn?'learn':!p.try?'try':'check'})};
+}
+
+/* ---------- topic ---------- */
+function topicView(app){const i=TI[view.id],t=T[i],p=tp(t.id),tab=view.tab||'learn';
+  app.innerHTML=`<div class="thead"><span class="ic">${t.ic}</span><div><div class="muted small">Topic ${i+1} of 8</div><h1 style="margin:0">${t.title}</h1></div></div>
+   <div class="tabs" role="tablist">${[['learn','📖 Learn'],['try','🛠️ Try it'],['check','✅ Check']].map(([k,l])=>`<button role="tab" data-tab="${k}" class="${tab===k?'on':''}" aria-selected="${tab===k}">${l} ${p[k]?'<span class="ok">⭐</span>':''}</button>`).join('')}</div>
+   <div id="tb"></div>`;
+  $$('[data-tab]').forEach(b=>b.onclick=()=>go({name:'topic',id:t.id,tab:b.dataset.tab}));
+  const tb=$('#tb');
+  if(tab==='learn'){tb.innerHTML=`<p class="lead">Read each card. Press 🔊 to hear it.</p><div class="cards">${t.learn.map(([pic,h,txt])=>`<div class="lc"><div class="row" style="justify-content:space-between"><span class="pic">${pic}</span>${SAY(h+'. '+plain(txt))}</div><h3>${h}</h3><div>${txt}</div></div>`).join('')}</div>
+     <div class="next"><button class="btn" id="nx">I've read them: Try it →</button></div>`;
+    $('#nx').onclick=()=>{star(t.id,'learn');go({name:'topic',id:t.id,tab:'try'})}}
+  if(tab==='try'){tb.innerHTML=`<div id="act"></div><div class="next" id="trydone" style="display:${p.try?'flex':'none'}"><button class="btn" id="nx2">Go to Check →</button></div>`;
+    ACT[t.tryIt.type]($('#act'),t,()=>{star(t.id,'try');const n=$('#trydone');if(n)n.style.display='flex'});
+    $('#nx2').onclick=()=>go({name:'topic',id:t.id,tab:'check'})}
+  if(tab==='check')quiz(tb,t.check,{onDone:(sc,n)=>{if(sc===n)star(t.id,'check')},end:(sc,n)=>`<h2>${sc===n?'🌟 Perfect!':'Good try!'} You got ${sc} out of ${n}.</h2><p class="muted">${sc===n?'You earned the Check star.':'Get them all right first time to earn the star. Read the Learn cards again, then retry.'}</p>
+     <div class="next"><button class="btn2" data-again>Try the check again</button>${i<7?`<button class="btn" data-nextt>Next topic: ${T[i+1].title} →</button>`:'<button class="btn" data-fin>Go to the Final challenge →</button>'}</div>`,
+     wire:el=>{const a=el.querySelector('[data-again]');a&&(a.onclick=()=>go({name:'topic',id:t.id,tab:'check'}));const n=el.querySelector('[data-nextt]');n&&(n.onclick=()=>go({name:'topic',id:T[i+1].id,tab:'learn'}));const f=el.querySelector('[data-fin]');f&&(f.onclick=()=>go({name:'final'}))}});
+  $$('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(decodeURIComponent(b.dataset.say))});
+}
+
+/* ---------- quiz engine ---------- */
+function quiz(el,qs,o){let i=0,sc=0;
+  function show(){if(i>=qs.length){o.onDone&&o.onDone(sc,qs.length);el.innerHTML=`<div class="panel">${o.end(sc,qs.length)}</div>`;o.wire&&o.wire(el);updStars();return}
+    const q=qs[i];let tries=0;const ord=q.keep?q.o.map((_,k)=>k):shuffle(q.o.map((_,k)=>k));
+    el.innerHTML=`<div class="panel">${o.head?o.head(i,sc):''}<div class="qprog">${qs.map((_,k)=>`<i class="${k<i?'done':k===i?'cur':''}"></i>`).join('')}</div>
+     <div class="row" style="justify-content:space-between"><span class="muted small">Question ${i+1} of ${qs.length}</span>${SAY(q.p+'. '+(q.v?plain(q.v)+'. ':'')+ord.map((k,n)=>'Answer '+(n+1)+': '+plain(q.o[k])).join('. '))}</div>
+     <h2 class="q">${q.p}</h2>${q.v?`<div style="margin:8px 0">${q.v}</div>`:''}
+     <div class="opts">${ord.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div>
+     <div class="fb" id="fb" aria-live="polite"></div><div class="next" id="qn" style="display:none"><button class="btn" id="qnext">${i===qs.length-1?'See my result':'Next question'} →</button></div></div>`;
+    $$('#app [data-say]').forEach(b=>b.onclick=()=>speak(decodeURIComponent(b.dataset.say)));
+    $$('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,fb=$('#fb');tries++;
+      if(k===q.a){b.classList.add('right');if(tries===1){sc++;o.onRight&&o.onRight(b)}else o.onWrong&&o.onWrong();fb.className='fb on good';fb.innerHTML=`<b>✅ ${tries===1?'Correct!':'Yes, that\'s it.'}</b> ${q.why}`;$$('.opt').forEach(x=>x.disabled=true);$('#qn').style.display='flex';$('#qnext').focus()}
+      else{b.classList.add('wrong');b.disabled=true;fb.className='fb on bad';
+        if(tries>=2){const r=$(`.opt[data-k="${q.a}"]`);r.classList.add('right');fb.innerHTML=`<b>The answer is shown in green.</b> ${q.why}`;$$('.opt').forEach(x=>x.disabled=true);$('#qn').style.display='flex';o.onWrong&&o.onWrong()}
+        else fb.innerHTML='<b>Not quite.</b> Have another go.'}});
+    $('#qnext').onclick=()=>{i++;show()}}
+  show()}
+function burst(el){const r=el.getBoundingClientRect();const d=document.createElement('div');d.className='burst';d.style.cssText=`position:fixed;left:${r.left+r.width/2}px;top:${r.top}px;z-index:20`;
+  d.innerHTML=['⭐','🌟','✨','🎉','⭐','✨'].map((e,i)=>`<span style="--x:${Math.cos(i)*80}px;--y:${-40-Math.sin(i)*60}px">${e}</span>`).join('');document.body.appendChild(d);setTimeout(()=>d.remove(),1100)}
+
+/* ---------- activities ---------- */
+const ACT={
+ sort(el,t,done){const a=t.tryIt;let sel=null,left=shuffle(a.items.map((x,i)=>i)),placed={};
+  function draw(){el.innerHTML=`<div class="panel"><h2>${a.title}</h2><p class="muted">${a.intro}</p>
+    <div class="pool">${left.map(i=>`<button class="chip${sel===i?' sel':''}" data-i="${i}" aria-pressed="${sel===i}">${a.items[i][0]}</button>`).join('')||'<span class="muted">All sorted! 🎉</span>'}</div>
+    <div class="bins">${a.bins.map(([k,l])=>`<button class="bin${sel!==null?' ready':''}" data-bin="${k}"><span class="bh">${l}</span><span class="in">${(placed[k]||[]).map(i=>`<span>${a.items[i][0]}</span>`).join('')}</span></button>`).join('')}</div>
+    <div class="msg" aria-live="polite"></div></div>`;
+   el.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;draw()});
+   el.querySelectorAll('.bin').forEach(b=>b.onclick=()=>{const m=el.querySelector('.msg');if(sel===null){m.className='msg bad';m.textContent='First tap a card at the top.';return}
+     if(a.items[sel][1]===b.dataset.bin){(placed[b.dataset.bin]=placed[b.dataset.bin]||[]).push(sel);left=left.filter(x=>x!==sel);const was=sel;sel=null;draw();const mm=el.querySelector('.msg');mm.className='msg good';mm.textContent='✅ Yes! "'+a.items[was][0]+'" goes there.';if(!left.length){mm.textContent='🎉 All sorted. Great work!';burst(mm);done()}}
+     else{m.className='msg bad';m.textContent='Not that one. Think again!'}})}
+  draw()},
+ order(el,t,done){const a=t.tryIt;let pool=shuffle(a.items.map((x,i)=>i)),got=[];
+  function draw(chk){el.innerHTML=`<div class="panel"><h2>${a.title}</h2><p class="muted">${a.intro} Tap a placed step to take it back.</p>
+    <div class="two"><div class="slots">${a.items.map((_,n)=>{const x=got[n];const st=chk&&x!==undefined?(x===n?' ok':' no'):'';return `<div class="slot${x!==undefined?' full':''}${st}"><span class="num">${n+1}</span>${x!==undefined?`<button class="link" style="text-decoration:none;color:inherit" data-back="${n}">${a.items[x]}</button>`:''}</div>`}).join('')}</div>
+    <div><div class="pool" style="flex-direction:column;align-items:stretch">${pool.map(i=>`<button class="chip" data-i="${i}" ${got.includes(i)?'disabled style="opacity:.3"':''}>${a.items[i]}</button>`).join('')}</div>
+    <div class="row"><button class="btn" id="ck" ${got.length<a.items.length?'disabled':''}>Check my order</button><button class="link" id="clr">Clear</button></div><div class="msg" id="om" aria-live="polite"></div></div></div></div>`;
+   $$('.chip[data-i]').forEach(b=>b.onclick=()=>{got.push(+b.dataset.i);draw()});
+   $$('[data-back]').forEach(b=>b.onclick=()=>{got.splice(+b.dataset.back,1);draw()});
+   $('#clr').onclick=()=>{got=[];draw()};
+   $('#ck').onclick=()=>{const ok=got.every((x,n)=>x===n);draw(true);const m=$('#om');if(ok){m.className='msg good';m.textContent='🎉 Perfect order! That is an algorithm.';burst(m);done()}else{m.className='msg bad';m.textContent='Some steps are in the wrong place (red). Tap them to take them back and try again.'}}}
+  draw()},
+ stage(el,t,done){const sc=[
+   {k:'flag',btn:'🚩 Green flag',s:[FLAG('f0'),K('mo',`move ${V(100)} steps`,'f1'),SAYB('Hello!','f2')]},
+   {k:'space',btn:'␣ Space key',s:[H(`when ${V('space')} key pressed`,'s0'),K('mo',`turn ↻ ${V(180)} degrees`,'s1')]},
+   {k:'click',btn:'👆 Click the cat',s:[H('when this sprite clicked','c0'),SAYB('Meow!','c1'),K('lo','next costume','c2')]}];
+  const did=new Set();
+  el.innerHTML=`<div class="panel"><h2>Which event starts which script?</h2><p class="muted">Press each button. Watch which script lights up and what the cat does.</p>
+   <div class="two"><div><div class="stage" id="stg"><span class="cat" id="cat" role="img" aria-label="cat">🐱</span></div>
+    <div class="ctrl">${sc.map(x=>`<button data-ev="${x.k}">${x.btn}</button>`).join('')}<button data-ev="reset">↺ Reset</button></div></div>
+    <div style="display:flex;flex-direction:column;gap:12px">${sc.map(x=>`<div>${scr(x.s)}</div>`).join('')}</div></div>
+   <div class="msg" id="gm" aria-live="polite">Try all 3 events.</div></div>`;
+  const cat=$('#cat');let x=40,rot=0,flip=false;
+  const say=(m)=>{$$('#stg .bubble').forEach(b=>b.remove());const b=document.createElement('span');b.className='bubble';b.textContent=m;b.style.left=(x+50)+'px';b.style.top='50px';$('#stg').appendChild(b);setTimeout(()=>b.remove(),1500)};
+  const hot=ids=>{ids.forEach((id,n)=>setTimeout(()=>{$$('#tb .b').forEach(b=>b.classList.remove('hot'));const e=$(`[data-b="${id}"]`);e&&e.classList.add('hot')},n*450));setTimeout(()=>$$('#tb .b').forEach(b=>b.classList.remove('hot')),ids.length*450+400)};
+  const run=k=>{if(k==='reset'){x=40;rot=0;cat.style.left=x+'px';cat.style.transform='';return}
+    if(k==='flag'){hot(['f0','f1','f2']);setTimeout(()=>{x=Math.min(x+100,$('#stg').clientWidth-80);cat.style.left=x+'px'},450);setTimeout(()=>say('Hello!'),900)}
+    if(k==='space'){hot(['s0','s1']);setTimeout(()=>{rot+=180;cat.style.transform=`rotate(${rot}deg)`},450)}
+    if(k==='click'){hot(['c0','c1','c2']);setTimeout(()=>say('Meow!'),450);setTimeout(()=>{flip=!flip;cat.textContent=flip?'😺':'🐱'},900)}
+    did.add(k);const m=$('#gm');if(did.size>=3){m.className='msg good';m.textContent='🎉 You found all 3 events! Each event starts its own script.';done()}else m.textContent=`Events found: ${did.size} of 3`};
+  $$('[data-ev]').forEach(b=>b.onclick=()=>run(b.dataset.ev));cat.onclick=()=>run('click')},
+ draw(el,t,done){let rep=4,turn=90;const goals=[['Square',4,90],['Triangle',3,120],['Hexagon',6,60],['Star (hard!)',5,144]];const hit=new Set(store.get('draw',[]));
+  el.innerHTML=`<div class="panel"><h2>Shape drawer ✏️</h2><p class="muted">Choose how many times to repeat and how far to turn. Then press Run. Remember: <b>sides × turn = 360</b>.</p>
+   <div class="two"><div><canvas id="draw" width="420" height="320" aria-label="Drawing area"></canvas></div>
+   <div><div id="code"></div>
+    <p style="margin-top:12px"><b>Repeat</b> <span class="stepper"><button id="rm" aria-label="Fewer">−</button><b id="rv">4</b><button id="rp" aria-label="More">+</button></span></p>
+    <p><b>Turn</b></p><div class="pool" id="turns">${[45,60,72,90,120,144].map(d=>`<button class="chip" data-d="${d}">${d}°</button>`).join('')}</div>
+    <button class="btn" id="run">▶ Run</button>
+    <div style="margin-top:12px"><b>Challenges</b>${goals.map(([n],i)=>`<div class="goal${hit.has(i)?' done':''}" data-g="${i}"><span class="tick">${hit.has(i)?'✓':''}</span>Draw a ${n}</div>`).join('')}</div>
+    <div class="msg" id="dm" aria-live="polite"></div></div></div></div>`;
+  const cv=$('#draw'),cx=cv.getContext('2d');
+  const code=()=>{$('#code').innerHTML=scr([FLAG(),K('lo','erase all'),K('lo','pen down'),C(`repeat ${V(rep)}`,[K('mo',`move ${V(rep>6?40:rep>4?70:100)} steps`),K('mo',`turn ↻ ${V(turn)} degrees`)])]);$('#rv').textContent=rep;$$('[data-d]').forEach(b=>b.classList.toggle('sel',+b.dataset.d===turn))};
+  code();$('#rm').onclick=()=>{rep=Math.max(1,rep-1);code()};$('#rp').onclick=()=>{rep=Math.min(10,rep+1);code()};
+  $$('[data-d]').forEach(b=>b.onclick=()=>{turn=+b.dataset.d;code()});
+  $('#run').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);const L=rep>6?40:rep>4?70:100;let px=150,py=230,a=0;cx.lineWidth=4;cx.strokeStyle=T[3].c;cx.lineCap='round';
+    const pts=[[px,py]];for(let i=0;i<rep;i++){px+=L*Math.cos(a*Math.PI/180);py+=L*Math.sin(a*Math.PI/180);pts.push([px,py]);a-=turn}
+    let k=0;const step=()=>{if(k>=pts.length-1){finish();return}cx.beginPath();cx.moveTo(...pts[k]);cx.lineTo(...pts[k+1]);cx.stroke();k++;setTimeout(step,180)};step();
+    function finish(){const m=$('#dm'),gi=goals.findIndex(g=>g[1]===rep&&g[2]===turn);const tot=rep*turn;
+      if(gi>=0){hit.add(gi);store.set('draw',[...hit]);const g=$(`[data-g="${gi}"]`);g.classList.add('done');g.querySelector('.tick').textContent='✓';m.className='msg good';m.textContent=`🎉 A ${goals[gi][0].replace(' (hard!)','')}! ${rep} × ${turn} = ${tot}.`;burst(m)}
+      else{m.className='msg';m.textContent=`${rep} × ${turn} = ${tot}. ${tot%360===0?'It closes up!':'It does not close: try to make 360.'}`}
+      if(hit.size>=3)done()}}},
+ vars(el,t,done){let score=0;const tg=[[3,'Make the score 3'],[0,'Make the score 0'],[7,'Make the score 7']];let gi=0;const log=[];
+  el.innerHTML=`<div class="panel"><h2>The score box 📦</h2><p class="muted">Press the blocks to change the box. Reach each target.</p>
+   <div class="two"><div style="text-align:center"><div class="vbox"><span class="lab">score</span><span class="val" id="val">0</span></div><p class="log" id="log"></p></div>
+   <div><p><b id="goal"></b></p><div class="pool" style="flex-direction:column;align-items:flex-start">
+    <button class="chip" data-op="s0">${scr([SETV('score',0)])}</button><button class="chip" data-op="s5">${scr([SETV('score',5)])}</button>
+    <button class="chip" data-op="c1">${scr([CHG('score',1)])}</button><button class="chip" data-op="cm1">${scr([CHG('score',-1)])}</button></div>
+    <div class="msg" id="vm" aria-live="polite"></div></div></div></div>`;
+  const upd=()=>{const v=$('#val');v.textContent=score;v.classList.add('pop');setTimeout(()=>v.classList.remove('pop'),200);$('#log').textContent=log.slice(-5).join(' → ');$('#goal').textContent=gi<tg.length?`Target ${gi+1} of 3: ${tg[gi][1]}`:'All targets done! 🎉'};
+  upd();$$('[data-op]').forEach(b=>b.onclick=()=>{const op=b.dataset.op;if(op==='s0')score=0;if(op==='s5')score=5;if(op==='c1')score++;if(op==='cm1')score--;log.push(op[0]==='s'?'set '+score:(op==='c1'?'+1':'-1'));
+    const m=$('#vm');m.textContent='';if(gi<tg.length&&score===tg[gi][0]){m.className='msg good';m.textContent='✅ Target reached!';gi++;burst(m);if(gi>=tg.length){m.textContent='🎉 All done! Set replaces the value. Change adds to it.';done()}}upd()})},
+ input(el,t,done){let score=0,lives=3,stage=0;const steps=new Set();
+  el.innerHTML=`<div class="panel"><h2>Talk to Robo 🤖</h2><p class="muted">Type answers and watch which blocks run.</p>
+   <div class="two"><div><span class="mon">score <b id="ms">0</b></span><span class="mon">lives <b id="ml">3</b></span>
+    <div class="robot"><span class="face" id="face">🤖</span><div class="sp" id="sp">What is your name?</div></div>
+    <div class="field" id="fa"><label for="ans" id="al">Your name</label><input id="ans" autocomplete="off" placeholder="e.g. Nok"><div class="em">Type something first.</div></div>
+    <button class="btn" id="go">Send my answer</button><div class="msg" id="im" aria-live="polite"></div></div>
+   <div id="code2"></div></div></div>`;
+  const code=()=>$('#code2').innerHTML=scr([ASK('What is your name?','a1'),K('lo',`say ${O('join',V('Hi '),S('answer'))}`,'a2'),ASK('Should you share your password? (y or n)','a3'),C(`if ${O(S('answer'),'=',V('n'))} then`,[CHG('score',1,'a4'),SAYB('Correct!','a5')],[CHG('lives',-1,'a6'),SAYB('Never share passwords!','a7')],'a8')]);
+  code();const hot=ids=>{$$('#code2 .b,#code2 .cb').forEach(b=>b.classList.remove('hot'));ids.forEach(id=>{const e=$(`#code2 [data-b="${id}"]`);e&&e.classList.add('hot')})};hot(['a1']);
+  $('#go').onclick=()=>{const v=$('#ans').value.trim();if(!v){$('#fa').classList.add('err');return}$('#fa').classList.remove('err');const m=$('#im');
+    if(stage===0){$('#sp').textContent='Hi '+v;hot(['a2']);steps.add('name');stage=1;setTimeout(()=>{$('#sp').textContent='Should you share your password? (y or n)';$('#al').textContent='Your answer (y or n)';$('#ans').placeholder='e.g. n';$('#ans').value='';hot(['a3'])},1300);m.className='msg';m.textContent='join glued "Hi " and your answer together.'}
+    else{if(v.toLowerCase()==='n'){score++;$('#ms').textContent=score;$('#sp').textContent='Correct!';$('#face').textContent='🤖';hot(['a8','a4','a5']);steps.add('right');m.className='msg good';m.textContent='The IF path ran: score + 1. Now try a wrong answer (y)!'}
+      else{lives--;$('#ml').textContent=lives;$('#sp').textContent='Never share passwords!';$('#face').textContent='😟';hot(['a8','a6','a7']);steps.add('wrong');m.className='msg';m.textContent='The ELSE path ran: lives - 1.'+(steps.has('right')?'':' Now try the right answer (n)!')}
+      $('#ans').value='';if(steps.has('right')&&steps.has('wrong')){m.className='msg good';m.textContent='🎉 You saw both paths of if then else!';done()}}};
+  $('#ans').onkeydown=e=>{if(e.key==='Enter')$('#go').click()}},
+ safe(el,t,done){const parts={a:0,b:0,c:0};const fin=()=>{if(parts.a&&parts.b&&parts.c)done()};
+  el.innerHTML=`<div class="panel"><h2>1. Deleted is not gone 📸</h2><p class="muted">Sam posted a silly photo. Two friends took screenshots and one shared it. Press Delete.</p>
+   <div class="copies"><span class="copy" id="orig">📸 Sam's post</span><span class="copy">📱 Mia's screenshot</span><span class="copy">📱 Ben's screenshot</span><span class="copy">🔁 Shared to a group</span></div>
+   <button class="btn2" id="del">🗑️ Delete Sam's post</button><div class="msg" id="m1" aria-live="polite"></div></div>
+   <div class="panel" id="sa"></div>
+   <div class="panel"><h2>3. Build a passphrase 🔑</h2><p class="muted">Practise only. Never use these for real accounts. Tap 3 random words.</p>
+    <div class="pool">${['pizza','moon','rocket','purple','tiger','noodle','cloud','jump','banana'].map(w=>`<button class="chip" data-w="${w}">${w}</button>`).join('')}</div>
+    <div class="pp" id="pp" aria-live="polite"></div><div class="meter"><i id="mt" style="width:0"></i></div><p class="small" id="pm"></p><button class="link" id="pclr">Start again</button>
+    <p class="small muted">Compare: <code>sam2014</code> is short and about you, so it is weak.</p></div>`;
+  $('#del').onclick=()=>{$('#orig').classList.add('gone');const m=$('#m1');m.className='msg';m.textContent='Sam\'s post is gone... but 3 copies are still out there! Think before you post.';parts.a=1;fin()};
+  const sa=$('#sa');const sub={tryIt:{title:'2. Know, have or are? 🧠📱👆',intro:'Tap a lock, then tap the right box.',bins:[['k','🧠 Know (in your head)'],['h','📱 Have (in your hand)'],['a','👆 Are (part of you)']],
+    items:[['Password','k'],['PIN','k'],['Phone code','h'],['Key card','h'],['Fingerprint','a'],['Face scan','a']]}};
+  ACT.sort(sa,sub,()=>{parts.b=1;fin()});
+  let ws=[];const pd=()=>{$('#pp').textContent=ws.join('-')||' ';const len=ws.join('-').length;const pc=Math.min(100,len*6);$('#mt').style.width=pc+'%';$('#mt').style.background=ws.length>=3?'#4f7d5a':ws.length===2?'#e9c46a':'#b4534b';
+    $('#pm').textContent=ws.length>=3?'💪 Strong: long and random. Three random words!':ws.length?'Add more words.':'';if(ws.length>=3){parts.c=1;fin()}};
+  $$('[data-w]').forEach(b=>b.onclick=()=>{if(ws.length<4&&!ws.includes(b.dataset.w)){ws.push(b.dataset.w);b.classList.add('sel')}pd()});
+  $('#pclr').onclick=()=>{ws=[];$$('[data-w]').forEach(b=>b.classList.remove('sel'));pd()}},
+};
+
+/* ---------- flashcards ---------- */
+const FC=[];T.forEach(t=>t.learn.forEach(([pic,h,txt])=>FC.push({t:t.id,pic,h,txt})));
+function cardsView(app){let filt=store.get('fcf','all'),known=new Set(store.get('known',[]));let deck=[],i=0;
+  const build=()=>{deck=FC.map((c,k)=>k).filter(k=>filt==='all'||FC[k].t===filt);const nk=deck.filter(k=>!known.has(k));deck=nk.length?shuffle(nk):shuffle(deck);i=0};build();
+  function draw(){const k=deck[i],c=FC[k],t=T[TI[c.t]];
+   app.innerHTML=`<section class="panel"><h1>🃏 Flashcards</h1><p class="lead">Look at the picture and word. Say what it means. Then tap the card to flip it.</p>
+    <div class="filters">${[['all','All topics'],...T.map(t=>[t.id,t.ic+' '+t.title])].map(([v,l])=>`<button data-f="${v}" class="${filt===v?'on':''}">${l}</button>`).join('')}</div>
+    <p class="small muted" style="margin-top:10px">I know <b>${[...known].filter(x=>filt==='all'||FC[x].t===filt).length}</b> of <b>${FC.filter(x=>filt==='all'||x.t===filt).length}</b> cards</p>
+    <div class="fc" id="fc"><div class="inner" role="button" tabindex="0" aria-label="Flip the card"><div class="face"><span class="big">${c.pic}</span><span class="w">${c.h}</span><span class="muted small">${t.title} · Tap to flip</span></div>
+     <div class="face back"><span class="w" style="font-size:1.2em">${c.h}</span><div>${c.txt}</div></div></div></div>
+    <div class="row" style="justify-content:center">${SAY(c.h+'. '+plain(c.txt))}<button class="btn2" id="nk">🔁 Not yet</button><button class="btn" id="kn">✅ I know it</button></div>
+    <p class="small muted" style="text-align:center">Card ${i+1} of ${deck.length}</p></section>`;
+   const f=$('#fc');const fl=()=>f.classList.toggle('flip');f.querySelector('.inner').onclick=fl;f.querySelector('.inner').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fl()}};
+   $$('[data-f]').forEach(b=>b.onclick=()=>{filt=b.dataset.f;store.set('fcf',filt);build();draw()});
+   $('#kn').onclick=()=>{known.add(k);store.set('known',[...known]);i++;if(i>=deck.length)build();draw()};
+   $('#nk').onclick=()=>{known.delete(k);store.set('known',[...known]);deck.push(k);i++;draw()};
+   $$('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(decodeURIComponent(b.dataset.say))})}
+  draw()}
+
+/* ---------- final challenge ---------- */
+const EXTRA=[
+ {t:'loops',p:'A square: repeat 4, turn ___ degrees?',o:['45','90','120'],a:1,why:'4 × 90 = 360.'},
+ {t:'loops',p:'Where must "if touching Player" go so the ghost always checks?',o:['Inside the forever','Under the forever','In the bin'],a:0,why:'Inside the forever, it checks again and again.'},
+ {t:'vars',p:'We forgot "set score to 0". What happens next game?',o:['The score starts from the old number','The score is always 0','The game deletes itself'],a:0,why:'Without a reset, the old value stays.'},
+ {t:'input',p:'What does the answer block hold?',o:['What the player typed','The score','A costume'],a:0,why:'Answer keeps the newest thing the player typed.'},
+ {t:'safe',p:'A stranger in a game chat asks for your school. What do you do?',o:['Tell them','Don\'t answer and tell a grown-up','Send a photo'],a:1,why:'Strangers stay strangers. Tell a trusted adult.'},
+ {t:'safe',p:'A fingerprint is a lock you...',o:['🧠 Know','📱 Have','👆 Are'],a:2,why:'A fingerprint is part of you.'},
+ {t:'algo',p:'A loop that never stops by mistake is called a...',o:['Runaway loop','Dead end','Sequence'],a:0,why:'It runs away and never ends.'},
+ {t:'design',p:'Which one is a REQUIREMENT for our game?',o:['Uses ask and answer','Playable in 2 minutes','Teach Year 3'],a:0,why:'Requirements are what the game must have.'},
+ {t:'scratch',p:'A sprite is...',o:['A character in Scratch','The background','A sound'],a:0,why:'A sprite is a character. The backdrop is the background.'},
+];
+function finalView(app){const pool=shuffle(T.flatMap(t=>t.check.map(q=>({...q,t:t.id}))).concat(EXTRA)).slice(0,15);let streak=0,best=0;const miss={};
+  app.innerHTML=`<section class="panel"><h1>🏆 Final challenge</h1><p class="lead">15 mixed questions from all 8 topics. Get it right first time to grow your streak 🔥.</p></section><div id="fq"></div>`;
+  quiz($('#fq'),pool,{head:(i,sc)=>`<div class="row" style="justify-content:space-between"><span class="streak" id="stk">🔥 Streak: ${streak}</span><span class="muted small">Score: ${sc}</span></div>`,
+   onRight:b=>{streak++;best=Math.max(best,streak);$('#stk').textContent='🔥 Streak: '+streak;burst(b)},
+   onWrong:()=>{streak=0;const q=pool[[...$$('.qprog i')].findIndex(x=>x.classList.contains('cur'))];if(q)miss[q.t]=(miss[q.t]||0)+1;$('#stk').textContent='🔥 Streak: 0'},
+   onDone:sc=>{if(sc>store.get('final',0))store.set('final',sc)},
+   end:(sc,n)=>{const weak=Object.keys(miss);return `<div class="score">${sc} / ${n}</div><p>Best streak: 🔥 ${best}</p>
+    <h2>${sc>=13?'🌟 Amazing! You remember Term 1 really well.':sc>=9?'👍 Good work! A few things to review.':'💪 Keep going! Review the topics below, then try again.'}</h2>
+    ${weak.length?`<p><b>Review these topics:</b></p><div class="row">${weak.map(id=>`<button class="btn2" data-rev="${id}">${T[TI[id]].ic} ${T[TI[id]].title}</button>`).join('')}</div>`:'<p>No topics to review. 🎉</p>'}
+    <div class="next"><button class="btn2" data-home>Back to the map</button><button class="btn" data-again>Play again</button></div>`},
+   wire:el=>{el.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>go({name:'topic',id:b.dataset.rev,tab:'learn'}));el.querySelector('[data-again]').onclick=()=>go({name:'final'});el.querySelector('[data-home]').onclick=()=>go({name:'home'})}})}
+
+/* ---------- tools ---------- */
+const fs0=store.get('fs','0');const applyFs=v=>{document.body.classList.remove('fs1','fs2');if(v!=='0')document.body.classList.add('fs'+v);$$('#fsz button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))};
+applyFs(fs0);$$('#fsz button').forEach(b=>b.onclick=()=>{store.set('fs',b.dataset.v);applyFs(b.dataset.v)});
+const sv=store.get('view',null);if(sv&&(sv.name!=='topic'||TI[sv.id]!==undefined))view=sv;
+render();
+})();
+</script>
+</body>
+</html>
