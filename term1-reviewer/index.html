@@ -198,6 +198,53 @@ canvas#draw{width:100%;height:auto;background:#fff;border:1px solid var(--line);
 .burst{position:relative;height:0}
 .burst span{position:absolute;font-size:24px;animation:pop 1s ease-out forwards}
 @keyframes pop{from{opacity:1;transform:translate(0,0) scale(.6)}to{opacity:0;transform:translate(var(--x),var(--y)) scale(1.2)}}
+
+.sh{display:none}
+.hright{display:flex;align-items:center;gap:12px;margin-left:auto}
+.wrap{max-width:820px}
+.sec-h{display:flex;align-items:baseline;gap:10px;margin:26px 0 12px}
+.sec-h h2{margin:0}
+.sec-h .muted{font-size:.85em}
+/* home */
+.hero2{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.ring{--p:0;width:120px;height:120px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring span{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-weight:700;line-height:1.1}
+.ring small{display:block;font-weight:400;color:var(--muted);font-size:.7em}
+.path{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.ptile{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;transition:transform .15s,box-shadow .15s}
+.ptile:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.ptile .num{width:46px;height:46px;border-radius:14px;background:var(--l);display:grid;place-items:center;font-size:24px;position:relative}
+.ptile .num i{position:absolute;top:-8px;left:-8px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center}
+.ptile b{display:block;font-size:1.02em;line-height:1.25}
+.ptile .sub{display:block;color:var(--muted);font-size:.82em;line-height:1.35;margin-top:2px}
+.ptile .state{font-size:.8em;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
+.ptile .mini{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
+.ptile .mini i{width:14px;height:6px;border-radius:999px;background:var(--line)}
+.ptile .mini i.on{background:var(--c)}
+.ptile.nextup{border-color:var(--c);box-shadow:0 0 0 4px var(--l)}
+.ptile.nextup .state{color:var(--ink)}
+.ptile.done .state{color:var(--green-d)}
+/* topic */
+.crumb{font-size:.85em;color:var(--muted);margin-bottom:8px}
+.crumb button{background:none;border:0;padding:0;color:var(--green-d);text-decoration:underline}
+.big{display:flex;gap:12px;align-items:center;background:var(--tl);border-radius:14px;padding:12px 16px;margin:8px 0 18px;font-weight:700}
+.big .bl{font-size:.75em;font-weight:700;color:var(--muted);white-space:nowrap}
+.stepper2{display:flex;align-items:center;gap:0;margin:0 0 18px;flex-wrap:wrap}
+.stepper2 button{display:flex;align-items:center;gap:8px;background:none;border:0;padding:6px 4px;font-weight:700;color:var(--muted)}
+.stepper2 .dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;background:var(--card);font-size:15px}
+.stepper2 button.on{color:var(--ink)}
+.stepper2 button.on .dot{border-color:var(--tc);background:var(--tc);color:#fff}
+.stepper2 button.ok .dot{border-color:var(--green);background:var(--green-l);color:var(--green-d)}
+.stepper2 .ln{flex:0 0 36px;height:2px;background:var(--line);margin:0 6px}
+.lc2{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto 1fr;align-content:start;gap:4px 14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.lc2 .pic{grid-row:span 3;width:52px;height:52px;border-radius:14px;background:var(--tl);display:grid;place-items:center;font-size:26px;position:relative}
+.lc2 .pic i{position:absolute;top:-7px;left:-7px;width:22px;height:22px;border-radius:50%;background:var(--tc);color:#fff;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center}
+.lc2 .hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.lc2 h3{margin:0;font-size:1.05em}
+.lc2 .tx{color:#3d4740}
+.cards2{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+.bottomnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line);flex-wrap:wrap}
+@media (max-width:760px){.lg{display:none}.sh{display:inline}nav.main{flex-wrap:nowrap}.stepper2{flex-wrap:nowrap}.stepper2 .ln{flex-basis:12px;margin:0 2px}.stepper2 .dot{width:30px;height:30px}.big{flex-direction:column;align-items:flex-start;gap:2px}.hero2{grid-template-columns:1fr}.ring{display:none}.cards2,.path{grid-template-columns:1fr}.hright .seg button{padding:3px 8px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:760px){.hero,.two,.extra{grid-template-columns:1fr}h1{font-size:1.35em}.brand .t{display:none}header{position:static}.tools .muted{display:none}.hd{gap:8px;padding:8px 12px}nav.main button{padding:4px 9px;font-size:15px}.filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.filters button{flex:0 0 auto}.fc .inner{height:230px}}
 </style>
@@ -207,11 +254,8 @@ canvas#draw{width:100%;height:auto;background:#fff;border:1px solid var(--line);
   <div class="hd">
     <button class="brand" id="home" aria-label="Go to the topic map"><span class="logo" aria-hidden="true">🧭</span><span class="t">Y6 Term 1 Reviewer</span></button>
     <nav class="main" id="nav" aria-label="Main"></nav>
-    <span class="stars" id="starCount" aria-live="polite">⭐ 0</span>
-  </div>
-  <div class="tools">
-    <span><span class="lbl">Text size</span><span class="seg" id="fsz"><button data-v="0">A</button><button data-v="1">A+</button><button data-v="2">A++</button></span></span>
-    <span class="muted small">Tip: press 🔊 on any card to hear it.</span>
+    <span class="hright"><span class="seg" id="fsz" aria-label="Text size"><button data-v="0" aria-label="Normal text">A</button><button data-v="1" aria-label="Bigger text">A+</button><button data-v="2" aria-label="Biggest text">A++</button></span>
+    <span class="stars" id="starCount" aria-live="polite">⭐ 0</span></span>
   </div>
 </header>
 <main id="app"></main>
@@ -239,20 +283,7 @@ const shape=(k,l)=>`<span class="shape ${k}"><span>${k==='dia'?'':''}</span></sp
 
 /* ---------- topics ---------- */
 const T=[
-{id:'start',ic:'🤝',c:'#7a9e7e',l:'#e8f0e9',title:'Getting started',sub:'Pairs, file names and goals',
- learn:[
-  ['🧑‍💻','Driver','The <span class="kw">Driver</span> uses the mouse and keyboard.'],
-  ['🧭','Helper','The <span class="kw">Helper</span> reads the steps, checks and gives ideas. Swap jobs often!'],
-  ['📁','File names','Save as <span class="kw">Y6_Surname_Project</span>. Example: <b>Y6_Souphansa_LoopLab</b>. Then you can find it fast.'],
-  ['🎯','Goals','Set a goal at the start. Check it at the end: did I do it?']],
- tryIt:{type:'sort',title:'Who does what?',intro:'Tap a job, then tap Driver or Helper.',bins:[['drv','🧑‍💻 Driver'],['hlp','🧭 Helper']],
-  items:[['Clicks the green flag','drv'],['Reads the steps aloud','hlp'],['Drags the blocks','drv'],['Checks for bugs','hlp'],['Types the answer','drv'],['Gives ideas','hlp']]},
- check:[
-  {p:'Which file name follows our rule?',o:['Y6_Souphansa_LoopLab','my game final final','Untitled-3'],a:0,why:'Y6, then your surname, then the project name, with _ between.'},
-  {p:'Who uses the mouse and keyboard?',o:['The Helper','The Driver','The teacher'],a:1,why:'The Driver drives the computer. The Helper reads and checks.'},
-  {p:'When should you check your goal?',o:['Never','At the end of the work','Only at home'],a:1,why:'Set a goal at the start, then check it at the end.'}]},
-
-{id:'algo',ic:'🗺️',c:'#6c8ebf',l:'#e7eef8',title:'Algorithms and flowcharts',sub:'Steps, shapes and bugs on paper',
+{id:'algo',big:'An algorithm is steps in order. Flowcharts show them with shapes.',ic:'🗺️',c:'#6c8ebf',l:'#e7eef8',title:'Algorithms and flowcharts',sub:'Steps, shapes and bugs on paper',
  learn:[
   ['📝','Algorithm','An <span class="kw">algorithm</span> is a list of steps, in order, to solve a problem.'],
   ['⬭','Start or end',`An <span class="kw">oval</span> means start or end.<br>${shape('oval')}`],
@@ -266,7 +297,7 @@ const T=[
   {p:'"Is the water hot? NO" has no arrow. What kind of bug is this?',o:['A dead end','A runaway loop','No bug'],a:0,why:'The NO path goes nowhere, so the robot gets stuck. That is a dead end.'},
   {p:'What is an algorithm?',o:['A list of steps in order','A type of computer','A sound effect'],a:0,why:'An algorithm is steps in order to solve a problem.'}]},
 
-{id:'scratch',ic:'🐱',c:'#c98b5b',l:'#f7ece2',title:'Scratch basics',sub:'Sprites, events and if-then',
+{id:'scratch',big:'Events start scripts. Blocks run from top to bottom.',ic:'🐱',c:'#c98b5b',l:'#f7ece2',title:'Scratch basics',sub:'Sprites, events and if-then',
  learn:[
   ['🎭','Stage and sprites','The <span class="kw">stage</span> is where things happen. A <span class="kw">sprite</span> is a character. A <span class="kw">backdrop</span> is the background.'],
   ['🚩','Events',`An <span class="kw">event</span> starts a script. ${scr([FLAG()])}`],
@@ -279,7 +310,7 @@ const T=[
   {p:'Which block starts a script when you press the space key?',o:[scr([H(`when ${V('space')} key pressed`)]),scr([FLAG()]),scr([H('when this sprite clicked')])],a:0,why:'"When space key pressed" is the event for the space key.'},
   {p:'What should you do BEFORE you click a script?',o:['Predict what will happen','Delete it','Close Scratch'],a:0,why:'Predict first, then run and check. That is how coders learn.'}]},
 
-{id:'loops',ic:'🔁',c:'#8a7fb8',l:'#eeebf7',title:'Loops and refactoring',sub:'Repeat, forever and shapes',
+{id:'loops',big:'Loops repeat blocks so you write less code.',ic:'🔁',c:'#8a7fb8',l:'#eeebf7',title:'Loops and refactoring',sub:'Repeat, forever and shapes',
  learn:[
   ['🔢','Repeat',`<span class="kw">repeat</span> runs the inside a set number of times. ${scr([C(`repeat ${V(4)}`,[K('mo',`move ${V(100)} steps`)])])}`],
   ['♾️','Forever',`<span class="kw">forever</span> never stops by itself. Click the red stop sign. ${scr([C('forever',[K('mo',`move ${V(2)} steps`)])])}`],
@@ -294,7 +325,7 @@ const T=[
   {p:'Look at the blocks. What is the score at the end?',v:scr([SETV('score',0),C(`repeat ${V(3)}`,[CHG('score',1)]),CHG('score',10)]),o:['13','30','33'],a:0,why:'Inside the loop: +1 three times = 3. Then +10 once, outside the loop = 13.'},
   {p:'Why is the loop version better than 27 copied blocks?',o:['Fewer places to fix','It looks more colourful','It is slower'],a:0,why:'Change one number in the loop instead of many blocks.'}]},
 
-{id:'vars',ic:'📦',c:'#d1a94f',l:'#faf2df',title:'Variables',sub:'Score, lives and tracing',
+{id:'vars',big:'A variable is a labelled box. Set replaces, change adds.',ic:'📦',c:'#d1a94f',l:'#faf2df',title:'Variables',sub:'Score, lives and tracing',
  learn:[
   ['📦','Variable','A <span class="kw">variable</span> is a labelled box. The <b>label</b> stays the same. The <b>value</b> inside changes.'],
   ['🟰','Set',`<span class="kw">set</span> replaces the value. ${scr([SETV('score',0)])}`],
@@ -308,7 +339,7 @@ const T=[
   {p:'What is the score at the end?',v:scr([C(`repeat ${V(3)}`,[SETV('score',0),CHG('score',2)])]),o:['0','2','6'],a:1,why:'Each time round, the score is reset to 0 and then +2. So it ends at 2.'},
   {p:'In the envelope game, what stays the same?',o:['The label (name)','The number inside','Nothing'],a:0,why:'The label stays. The value inside changes.'}]},
 
-{id:'input',ic:'⌨️',c:'#5b9ea6',l:'#e5f2f3',title:'User input and if/else',sub:'Ask, answer, join, broadcast',
+{id:'input',big:'The player types, Scratch remembers, if/else decides.',ic:'⌨️',c:'#5b9ea6',l:'#e5f2f3',title:'User input and if/else',sub:'Ask, answer, join, broadcast',
  learn:[
   ['💬','Ask and wait',`Shows a box and waits for the player to type. ${scr([ASK('What is your name?')])}`],
   ['📥','Answer',`<span class="kw">answer</span> keeps what the player typed. Only the <b>newest</b> answer.`],
@@ -321,7 +352,7 @@ const T=[
   {p:'When does the ELSE part run?',v:scr([C(`if ${O(S('answer'),'=',V('n'))} then`,[CHG('score',1)],[CHG('lives',-1)])]),o:['When the answer is NOT n','When the answer is n','Never'],a:0,why:'Else runs when the if question is false.'},
   {p:'What does broadcast do?',o:['📨 Sends a message to start another script','🗑️ Deletes a sprite','🔊 Plays a sound'],a:0,why:'Scripts with "when I receive" that message will start.'}]},
 
-{id:'safe',ic:'🔐',c:'#c0706b',l:'#f7e9e8',title:'Footprints and locks',sub:'Privacy and security online',
+{id:'safe',big:'Think before you post. Lock your accounts with two locks.',ic:'🔐',c:'#c0706b',l:'#f7e9e8',title:'Footprints and locks',sub:'Privacy and security online',
  learn:[
   ['👣','Digital footprint','Everything you do online leaves a trail: posts, likes, searches, chats.'],
   ['📸','Deleted is not gone','Friends can <b>screenshot</b> and share your post. Think before you post!'],
@@ -337,7 +368,7 @@ const T=[
   {p:'A robber knows your password. You have two locks (MFA). Can they get in?',o:['Yes','No, they also need the code on my phone'],a:1,why:'The second lock is something you have: your phone.'},
   {p:'A free torch app wants your contacts. What do you tap?',o:['Allow','Don\'t allow'],a:1,why:'A torch does not need your contacts.'}]},
 
-{id:'design',ic:'🎮',c:'#7f9a5a',l:'#eef3e5',title:'Design project',sub:'Brief, plan, build, test',
+{id:'design',big:'Plan it, build it, test it, make it better.',ic:'🎮',c:'#7f9a5a',l:'#eef3e5',title:'Design project',sub:'Brief, plan, build, test',
  learn:[
   ['📋','Design brief','<b>Purpose:</b> why it exists. <b>Requirements:</b> what it must have. <b>Constraints:</b> the limits.'],
   ['🖼️','Alternatives','Draw <b>two different</b> storyboard ideas. Choose the better one and say why.'],
@@ -361,12 +392,12 @@ const tp=id=>P[id]=P[id]||{learn:0,try:0,check:0};
 function star(id,k){const t=tp(id);if(!t[k]){t[k]=1;store.set('p',P);updStars()}}
 const nStars=id=>{const t=P[id]||{};return (t.learn||0)+(t.try||0)+(t.check||0)};
 function totalStars(){return T.reduce((s,t)=>s+nStars(t.id),0)+(store.get('final',0)>=12?3:store.get('final',0)>=8?2:store.get('final',0)>0?1:0)}
-function updStars(){$('#starCount').textContent='⭐ '+totalStars()+' / 27'}
+function updStars(){$('#starCount').textContent='⭐ '+totalStars()+' / 24'}
 
 /* ---------- router ---------- */
 let view={name:'home'};
-const NAV=[['home','🗺️ Map'],['cards','🃏 Flashcards'],['final','🏆 Final challenge']];
-$('#nav').innerHTML=NAV.map(([k,l])=>`<button data-v="${k}">${l}</button>`).join('');
+const NAV=[['home','🗺️ Map','Map'],['cards','🃏 Flashcards','Cards'],['final','🏆 Final challenge','Final']];
+$('#nav').innerHTML=NAV.map(([k,l,sh])=>`<button data-v="${k}"><span class="lg">${l}</span><span class="sh">${sh}</span></button>`).join('');
 $$('#nav button').forEach(b=>b.onclick=()=>go({name:b.dataset.v}));
 $('#home').onclick=()=>go({name:'home'});
 function go(v){try{speechSynthesis.cancel()}catch(e){}view=v;store.set('view',v);render();window.scrollTo({top:0})}
@@ -381,35 +412,44 @@ function render(){
 }
 
 /* ---------- home ---------- */
-function homeView(app){const tot=totalStars();
-  app.innerHTML=`<section class="panel hero"><div><h1>Year 6 Digital Technologies: Term 1 review</h1>
-   <p class="lead">8 topics. Each topic has 3 parts: <b>📖 Learn</b>, <b>🛠️ Try it</b> and <b>✅ Check</b>. Each part gives you a ⭐.</p>
-   <div class="row"><button class="btn" id="cont">${tot?'Continue':'Start with topic 1'} →</button></div></div>
-   <div><p class="small muted" style="margin:0 0 6px">My stars: <b>${tot} / 27</b></p><div class="bar"><i style="width:${tot/27*100}%"></i></div>
-   <p class="small muted">Your stars save on this computer.</p></div></section>
-  <div class="tiles">${T.map((t,i)=>`<button class="tile" style="--c:${t.c}" data-t="${t.id}"><span class="ic">${t.ic}</span><span class="n">Topic ${i+1}</span><b>${t.title}</b><span class="muted small">${t.sub}</span><span class="st">${'⭐'.repeat(nStars(t.id))}${'☆'.repeat(3-nStars(t.id))}</span></button>`).join('')}</div>
-  <div class="extra"><button class="tile" data-go="cards"><span class="ic">🃏</span><b>Flashcards</b><span class="muted small">Flip the key words until you know them all.</span></button>
-   <button class="tile" data-go="final"><span class="ic">🏆</span><b>Final challenge</b><span class="muted small">15 mixed questions. Best score: ${store.get('final',0)} / 15</span></button></div>`;
+function homeView(app){const tot=totalStars(),N=T.length;
+  const nextT=T.find(t=>nStars(t.id)<3);const doneN=T.filter(t=>nStars(t.id)===3).length;
+  const state=t=>{const n=nStars(t.id);return n===3?'✅ Done':n?n+' of 3 steps':''};
+  app.innerHTML=`<section class="panel hero2"><div class="wrap"><h1>Term 1 review: Digital Technologies</h1>
+    <p class="lead" style="margin-bottom:12px">Go through the ${N} topics in order. Each topic has 3 steps: <b>Learn</b>, <b>Try it</b>, <b>Check</b>. Every step gives you a ⭐.</p>
+    <button class="btn" id="cont">${nextT?(tot?'Continue: ':'Start: ')+nextT.title:'Go to the Final challenge'} →</button></div>
+    <div class="ring" style="--p:${Math.round(tot/24*100)}" aria-label="${tot} of 24 stars"><span>${tot} / 24<small>stars</small></span></div></section>
+   <div class="sec-h"><h2>🗺️ Your topics</h2><span class="muted">${doneN} of ${N} done</span></div>
+   <div class="path">${T.map((t,i)=>{const n=nStars(t.id);return `<button class="ptile${t===nextT?' nextup':''}${n===3?' done':''}" style="--c:${t.c};--l:${t.l}" data-t="${t.id}">
+     <span class="num">${t.ic}<i>${i+1}</i></span><span><b>${t.title}</b><span class="sub">${t.sub}</span></span>
+     <span><span class="state">${t===nextT?'👉 Next up':state(t)}</span><span class="mini">${[0,1,2].map(k=>`<i class="${k<n?'on':''}"></i>`).join('')}</span></span></button>`}).join('')}</div>
+   <div class="sec-h"><h2>🏁 When you finish</h2><span class="muted">Practise until you remember everything</span></div>
+   <div class="path"><button class="ptile" style="--c:#c9a24a;--l:#faf2df" data-go="cards"><span class="num">🃏</span><span><b>Flashcards</b><span class="sub">Flip all ${FC.length} key ideas until you know them</span></span><span class="state">${store.get('known',[]).length} known</span></button>
+    <button class="ptile" style="--c:#c9a24a;--l:#faf2df" data-go="final"><span class="num">🏆</span><span><b>Final challenge</b><span class="sub">15 mixed questions from every topic</span></span><span class="state">Best: ${store.get('final',0)} / 15</span></button></div>`;
   $$('[data-t]').forEach(b=>b.onclick=()=>go({name:'topic',id:b.dataset.t,tab:'learn'}));
   $$('[data-go]').forEach(b=>b.onclick=()=>go({name:b.dataset.go}));
-  $('#cont').onclick=()=>{const t=T.find(t=>nStars(t.id)<3)||T[0];const p=P[t.id]||{};go({name:'topic',id:t.id,tab:!p.learn?'learn':!p.try?'try':'check'})};
+  $('#cont').onclick=()=>{if(!nextT)return go({name:'final'});const p=P[nextT.id]||{};go({name:'topic',id:nextT.id,tab:!p.learn?'learn':!p.try?'try':'check'})};
 }
 
 /* ---------- topic ---------- */
-function topicView(app){const i=TI[view.id],t=T[i],p=tp(t.id),tab=view.tab||'learn';
-  app.innerHTML=`<div class="thead"><span class="ic">${t.ic}</span><div><div class="muted small">Topic ${i+1} of 8</div><h1 style="margin:0">${t.title}</h1></div></div>
-   <div class="tabs" role="tablist">${[['learn','📖 Learn'],['try','🛠️ Try it'],['check','✅ Check']].map(([k,l])=>`<button role="tab" data-tab="${k}" class="${tab===k?'on':''}" aria-selected="${tab===k}">${l} ${p[k]?'<span class="ok">⭐</span>':''}</button>`).join('')}</div>
+function topicView(app){const i=TI[view.id],t=T[i],p=tp(t.id),tab=view.tab||'learn',N=T.length;
+  const STEPS=[['learn','Learn'],['try','Try it'],['check','Check']];
+  app.innerHTML=`<div class="crumb"><button id="bk">🗺️ Map</button> › Topic ${i+1} of ${N}</div>
+   <div class="thead"><span class="ic">${t.ic}</span><h1 style="margin:0">${t.title}</h1></div>
+   <div class="big"><span class="bl">BIG IDEA</span><span>${t.big}</span></div>
+   <div class="stepper2" role="tablist">${STEPS.map(([k,l],n)=>`${n?'<span class="ln"></span>':''}<button role="tab" data-tab="${k}" class="${tab===k?'on':''}${p[k]&&tab!==k?' ok':''}" aria-selected="${tab===k}"><span class="dot">${p[k]&&tab!==k?'✓':n+1}</span>${l}</button>`).join('')}</div>
    <div id="tb"></div>`;
+  $('#bk').onclick=()=>go({name:'home'});
   $$('[data-tab]').forEach(b=>b.onclick=()=>go({name:'topic',id:t.id,tab:b.dataset.tab}));
   const tb=$('#tb');
-  if(tab==='learn'){tb.innerHTML=`<p class="lead">Read each card. Press 🔊 to hear it.</p><div class="cards">${t.learn.map(([pic,h,txt])=>`<div class="lc"><div class="row" style="justify-content:space-between"><span class="pic">${pic}</span>${SAY(h+'. '+plain(txt))}</div><h3>${h}</h3><div>${txt}</div></div>`).join('')}</div>
-     <div class="next"><button class="btn" id="nx">I've read them: Try it →</button></div>`;
+  if(tab==='learn'){tb.innerHTML=`<p class="lead">Read the cards in order. Press 🔊 to hear a card.</p><div class="cards2">${t.learn.map(([pic,h,txt],n)=>`<div class="lc2"><span class="pic">${pic}<i>${n+1}</i></span><div class="hrow"><h3>${h}</h3>${SAY(h+'. '+plain(txt))}</div><div class="tx">${txt}</div></div>`).join('')}</div>
+     <div class="bottomnav"><span class="muted small">Step 1 of 3</span><button class="btn" id="nx">Next: Try it →</button></div>`;
     $('#nx').onclick=()=>{star(t.id,'learn');go({name:'topic',id:t.id,tab:'try'})}}
-  if(tab==='try'){tb.innerHTML=`<div id="act"></div><div class="next" id="trydone" style="display:${p.try?'flex':'none'}"><button class="btn" id="nx2">Go to Check →</button></div>`;
-    ACT[t.tryIt.type]($('#act'),t,()=>{star(t.id,'try');const n=$('#trydone');if(n)n.style.display='flex'});
+  if(tab==='try'){tb.innerHTML=`<div id="act"></div><div class="bottomnav"><span class="muted small" id="trystate">${p.try?'Step 2 of 3 · Done ✅':'Step 2 of 3 · Finish the activity to go on'}</span><button class="btn" id="nx2" ${p.try?'':'disabled'}>Next: Check →</button></div>`;
+    ACT[t.tryIt.type]($('#act'),t,()=>{star(t.id,'try');$('#nx2').disabled=false;$('#trystate').textContent='Step 2 of 3 · Done ✅'});
     $('#nx2').onclick=()=>go({name:'topic',id:t.id,tab:'check'})}
   if(tab==='check')quiz(tb,t.check,{onDone:(sc,n)=>{if(sc===n)star(t.id,'check')},end:(sc,n)=>`<h2>${sc===n?'🌟 Perfect!':'Good try!'} You got ${sc} out of ${n}.</h2><p class="muted">${sc===n?'You earned the Check star.':'Get them all right first time to earn the star. Read the Learn cards again, then retry.'}</p>
-     <div class="next"><button class="btn2" data-again>Try the check again</button>${i<7?`<button class="btn" data-nextt>Next topic: ${T[i+1].title} →</button>`:'<button class="btn" data-fin>Go to the Final challenge →</button>'}</div>`,
+     <div class="bottomnav"><button class="btn2" data-again>Try the check again</button>${i<N-1?`<button class="btn" data-nextt>Next topic: ${T[i+1].title} →</button>`:'<button class="btn" data-fin>Go to the Final challenge →</button>'}</div>`,
      wire:el=>{const a=el.querySelector('[data-again]');a&&(a.onclick=()=>go({name:'topic',id:t.id,tab:'check'}));const n=el.querySelector('[data-nextt]');n&&(n.onclick=()=>go({name:'topic',id:T[i+1].id,tab:'learn'}));const f=el.querySelector('[data-fin]');f&&(f.onclick=()=>go({name:'final'}))}});
   $$('[data-say]').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(decodeURIComponent(b.dataset.say))});
 }
@@ -422,7 +462,7 @@ function quiz(el,qs,o){let i=0,sc=0;
      <div class="row" style="justify-content:space-between"><span class="muted small">Question ${i+1} of ${qs.length}</span>${SAY(q.p+'. '+(q.v?plain(q.v)+'. ':'')+ord.map((k,n)=>'Answer '+(n+1)+': '+plain(q.o[k])).join('. '))}</div>
      <h2 class="q">${q.p}</h2>${q.v?`<div style="margin:8px 0">${q.v}</div>`:''}
      <div class="opts">${ord.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div>
-     <div class="fb" id="fb" aria-live="polite"></div><div class="next" id="qn" style="display:none"><button class="btn" id="qnext">${i===qs.length-1?'See my result':'Next question'} →</button></div></div>`;
+     <div class="fb" id="fb" aria-live="polite"></div><div class="bottomnav" id="qn" style="display:none;justify-content:flex-end"><button class="btn" id="qnext">${i===qs.length-1?'See my result':'Next question'} →</button></div></div>`;
     $$('#app [data-say]').forEach(b=>b.onclick=()=>speak(decodeURIComponent(b.dataset.say)));
     $$('.opt').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,fb=$('#fb');tries++;
       if(k===q.a){b.classList.add('right');if(tries===1){sc++;o.onRight&&o.onRight(b)}else o.onWrong&&o.onWrong();fb.className='fb on good';fb.innerHTML=`<b>✅ ${tries===1?'Correct!':'Yes, that\'s it.'}</b> ${q.why}`;$$('.opt').forEach(x=>x.disabled=true);$('#qn').style.display='flex';$('#qnext').focus()}
@@ -571,7 +611,7 @@ const EXTRA=[
  {t:'scratch',p:'A sprite is...',o:['A character in Scratch','The background','A sound'],a:0,why:'A sprite is a character. The backdrop is the background.'},
 ];
 function finalView(app){const pool=shuffle(T.flatMap(t=>t.check.map(q=>({...q,t:t.id}))).concat(EXTRA)).slice(0,15);let streak=0,best=0;const miss={};
-  app.innerHTML=`<section class="panel"><h1>🏆 Final challenge</h1><p class="lead">15 mixed questions from all 8 topics. Get it right first time to grow your streak 🔥.</p></section><div id="fq"></div>`;
+  app.innerHTML=`<section class="panel"><h1>🏆 Final challenge</h1><p class="lead">15 mixed questions from all 7 topics. Get it right first time to grow your streak 🔥.</p></section><div id="fq"></div>`;
   quiz($('#fq'),pool,{head:(i,sc)=>`<div class="row" style="justify-content:space-between"><span class="streak" id="stk">🔥 Streak: ${streak}</span><span class="muted small">Score: ${sc}</span></div>`,
    onRight:b=>{streak++;best=Math.max(best,streak);$('#stk').textContent='🔥 Streak: '+streak;burst(b)},
    onWrong:()=>{streak=0;const q=pool[[...$$('.qprog i')].findIndex(x=>x.classList.contains('cur'))];if(q)miss[q.t]=(miss[q.t]||0)+1;$('#stk').textContent='🔥 Streak: 0'},
@@ -579,7 +619,7 @@ function finalView(app){const pool=shuffle(T.flatMap(t=>t.check.map(q=>({...q,t:
    end:(sc,n)=>{const weak=Object.keys(miss);return `<div class="score">${sc} / ${n}</div><p>Best streak: 🔥 ${best}</p>
     <h2>${sc>=13?'🌟 Amazing! You remember Term 1 really well.':sc>=9?'👍 Good work! A few things to review.':'💪 Keep going! Review the topics below, then try again.'}</h2>
     ${weak.length?`<p><b>Review these topics:</b></p><div class="row">${weak.map(id=>`<button class="btn2" data-rev="${id}">${T[TI[id]].ic} ${T[TI[id]].title}</button>`).join('')}</div>`:'<p>No topics to review. 🎉</p>'}
-    <div class="next"><button class="btn2" data-home>Back to the map</button><button class="btn" data-again>Play again</button></div>`},
+    <div class="bottomnav"><button class="btn2" data-home>Back to the map</button><button class="btn" data-again>Play again</button></div>`},
    wire:el=>{el.querySelectorAll('[data-rev]').forEach(b=>b.onclick=()=>go({name:'topic',id:b.dataset.rev,tab:'learn'}));el.querySelector('[data-again]').onclick=()=>go({name:'final'});el.querySelector('[data-home]').onclick=()=>go({name:'home'})}})}
 
 /* ---------- tools ---------- */
