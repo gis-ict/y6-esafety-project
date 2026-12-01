@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finish Your Safety Game</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+Lao:wght@400;600&family=Noto+Sans+SC:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#24361a;--green:#3e6b1f;--grass:#6cc644;--grass2:#9adf6b;--sun:#ffc928;--honey:#f29e1f;--cream:#fff6c7;--card:#fff;--line:#d9efc4;--ok:#2e7d32;--bad:#c0392b;
 --ev:#FFBF00;--se:#5CB1D6;--co:#FFAB19;--va:#FF8C1A;--lo:#9966FF;--op:#59C059}
@@ -110,6 +112,36 @@ nav button.ref{border-style:dashed}
 @media (max-width:760px){.lg{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.bee{animation:none}}
 @media (max-width:640px){h2{font-size:26px}.watch{font-size:56px}.bee{display:none}.top h1{font-size:18px}}
+
+/* ---- readability, languages and audio ---- */
+html,body{font:19px/1.6 "Atkinson Hyperlegible",Calibri,"Segoe UI","Noto Sans Lao","Noto Sans SC",system-ui,sans-serif}
+main{max-width:1040px}
+.lead{font-size:21px;max-width:860px}
+.card p{margin:6px 0}
+.lao,.zh{display:block;font-family:"Noto Sans Lao","Noto Sans SC","Atkinson Hyperlegible",system-ui,sans-serif;font-size:17px;line-height:1.65;color:#1d4f91;background:#eef4fc;border-left:4px solid #8fb3e3;border-radius:8px;padding:3px 10px;margin:6px 0 2px;font-weight:400}
+.zh{color:#7a2e0e;background:#fdf1ea;border-left-color:#e8a87c}
+h2 + .lao,h2 + .lao + .zh,h2 + .zh{font-size:18px;margin-bottom:10px}
+.sub{font-size:16px}
+.rules li .sub,.qcard .q .sub{font-weight:400}
+.check .lao,.check .zh{font-size:15px;padding:1px 8px}
+body[data-lang=en] .lao,body[data-lang=en] .zh,body[data-lang=lo] .zh,body[data-lang=zh] .lao{display:none!important}
+.langbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:#fff;border:2px solid var(--grass2);border-radius:999px;padding:2px}
+.seg button{background:none;border:0;border-radius:999px;padding:3px 12px;font-weight:700;font-size:15px;color:var(--ink);font-family:"Atkinson Hyperlegible","Noto Sans Lao","Noto Sans SC",sans-serif}
+.seg button.on{background:var(--grass);color:#fff}
+.langbar .slow{background:#fff;border:2px solid var(--grass2);border-radius:999px;padding:3px 10px;font-size:15px}
+.langbar .slow.on{background:var(--green);border-color:var(--green)}
+.langbar .say{background:var(--sun);border:0;border-radius:999px;padding:5px 14px;font-weight:700;font-size:15px;color:#3b2a00}
+.langbar .say.on{background:var(--honey);color:#fff}
+.speaking{outline:3px solid var(--honey);outline-offset:3px;border-radius:8px;background:#fff8dc}
+.lead,.card>p,.rules li,.qcard .q,.lao,.zh{cursor:pointer}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#24361a;color:#fff;border-radius:12px;padding:8px 16px;font-size:16px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1}
+.tap-hint{font-size:15px;color:#5a6b4e;margin:-10px 0 14px}
+nav button{min-height:40px}
+.check{min-height:56px}
+.qcard{line-height:1.5}
+@media (max-width:760px){nav{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:8px}nav button{flex:none}.top{gap:8px}.langbar{width:100%;justify-content:space-between}.seg button{padding:3px 9px;font-size:14px}.timer{order:2}}
 </style>
 </head>
 <body>
@@ -396,6 +428,128 @@ const C=[
 checklist($('#crit'),C.map(([t,l])=>[t,'',l]),'crit',done=>{const n=done.length;$('#critScore').textContent=n+' / '+C.length;
   $('#critMsg').textContent=n===C.length?'🌼 Brilliant! Your game meets the brief.':n>=6?'🐝 Nearly there. Fix the missing ones next lesson.':'Keep going. Use your next step to plan the fixes.'});
 
+/* ---------- language support (English / Lao / Chinese) and read-aloud ---------- */
+const ZH_OF_LAO={
+"ມື້ນີ້: ສ້າງເກມຂອງເຈົ້າໃຫ້ສຳເລັດ":"今天：完成你的游戏",
+"ສ້າງເກມຕາມແຜນຂອງເຈົ້າ.":"按照你的计划完成游戏。",
+"ຄູ່ອື່ນທົດລອງຫຼິ້ນເກມຂອງເຈົ້າ.":"另一组同学试玩你的游戏。",
+"ແກ້ໄຂ 1 ຢ່າງ. ບັນທຶກ v2.":"修改一处。保存第2版（v2）。",
+"ເກມກົງກັບໂຈດບໍ?":"游戏符合要求吗？",
+"ບລັອກຂອງເກມຕົວຢ່າງ ເພື່ອເປັນແນວທາງ":"示例游戏的积木，供你参考",
+"ບລັອກທີ່ຢູ່ໃນປາກຂອງບລັອກຮູບຕົວ C ແມ່ນຢູ່ \"ພາຍໃນ\" loop ຫຼື if. ບລັອກທີ່ຢູ່ລຸ່ມແຂນລຸ່ມ ແມ່ນເຮັດວຽກ \"ຫຼັງຈາກ\".":"放在C形积木“嘴巴”里的积木在循环或如果“里面”。放在下臂下面的积木会在“之后”运行。",
+"ຕັ້ງຄ່າເລີ່ມຕົ້ນ ແລະ ຖາມຊື່ຜູ້ຫຼິ້ນ.":"设置开始的数值，并询问玩家的名字。",
+"ຖາມ 1 ຄຳຖາມ. ຖືກ: score +1. ຜິດ: lives -1 ແລະ ໃຫ້ຄຳແນະນຳ.":"问一个问题。答对：score +1。答错：lives -1，并给出安全提示。",
+"ນັບຖອຍຫຼັງທຸກໆ 1 ວິນາທີ.":"每1秒倒数一次。",
+"ຊະນະ: ຕອບຄົບທຸກຂໍ້.":"赢：所有问题都答完了。",
+"ແພ້: ໝົດຊີວິດ ຫຼື ໝົດເວລາ.":"输：生命用完或时间用完。",
+"broadcast = ສົ່ງຂໍ້ຄວາມ ໃຫ້ script ອື່ນເລີ່ມເຮັດວຽກ.":"broadcast（广播）= 发送消息，让其他脚本开始运行。",
+"ກົດຄວາມປອດໄພອອນລາຍ ແລະ ຕົວຢ່າງຄຳຖາມ":"网络安全规则和问题示例",
+"1. ເລືອກກົດ 1 ຂໍ້. 2. ຄິດເຖິງເຫດການຈິງ. 3. ຂຽນຄຳຖາມ. 4. ຂຽນຄຳຕອບທີ່ຖືກ ແລະ ຄຳແນະນຳສັ້ນໆ.":"1. 选一条规则。2. 想一个真实的情况。3. 写出问题。4. 写出正确答案和一句简短的提示。",
+"ສ້າງເກມຂອງເຈົ້າ. ສັບປ່ຽນໜ້າທີ່ກັນຢູ່ນາທີທີ 12.":"制作你的游戏。第12分钟时两人交换角色。",
+"ສັບປ່ຽນບ່ອນນັ່ງກັບຄູ່ອື່ນ ແລະ ທົດລອງຫຼິ້ນເກມຂອງເຂົາເຈົ້າ.":"和另一组交换座位，试玩他们的游戏。",
+"1 ຢ່າງທີ່ດີ":"一个做得好的地方",
+"1 ຢ່າງທີ່ບໍ່ເຂົ້າໃຈ":"一个让你困惑的地方",
+"ແກ້ໄຂ 1 ຢ່າງ ຈາກຄຳແນະນຳ ແລ້ວບັນທຶກ v2.":"根据反馈修改一处，然后保存v2。",
+"ບັນທຶກເປັນ Y6_Surname_SafetyGame_v2":"保存为 Y6_Surname_SafetyGame_v2",
+"ກວດເບິ່ງວ່າເກມຂອງເຈົ້າກົງກັບໂຈດບໍ.":"检查你的游戏是否符合要求。",
+"ຄັ້ງໜ້າ ພວກເຮົາຈະເພີ່ມ ຫຼື ປ່ຽນ ______ ເພາະວ່າ ______.":"下次我们会增加或修改______，因为______。",
+"ສະແດງເກມ ແລະ ສຳເລັດບົດຮຽນ.":"展示游戏，结束本课。",
+"ເກມຂອງເຈົ້າສອນກົດຄວາມປອດໄພຂໍ້ໃດ ແລະ ຜູ້ຫຼິ້ນຊະນະແນວໃດ?":"你的游戏教的是哪条网络安全规则？玩家怎样才能赢？",
+"ບັນທຶກ v2 ແລ້ວບໍ? ສົ່ງເຈ້ຍ ແລະ ສະຕິກເກີໃຫ້ຄູ.":"保存v2了吗？把作业纸和便利贴交给老师。",
+"ຕັ້ງ score ເປັນ 0":"把 score 设为 0","ຖາມຄຳຖາມ":"提出问题","ກວດຄຳຕອບ":"检查答案","score ປ່ຽນເມື່ອຕອບຖືກ":"答对时 score 改变","ຄຳຖາມ 3 ຫາ 5 ຂໍ້":"3到5个问题","ແພ້ ເມື່ອ lives = 0":"lives = 0 时输","ຊະນະ: ມີຂໍ້ຄວາມຕອນທ້າຍ":"赢：结尾有一句话","ມີ repeat ຫຼື forever":"有 repeat 或 forever","ບັນທຶກ v1":"保存v1",
+"ສອນກົດຄວາມປອດໄພ 1 ຂໍ້":"教一条网络安全规则","ຄຳສັບງ່າຍສຳລັບ Year 3":"三年级能看懂的简单词语","ຫຼິ້ນໄດ້ພາຍໃນ 2 ນາທີ":"2分钟内能玩完","ໃຊ້ແປ້ນພິມເທົ່ານັ້ນ":"只用键盘","ມີ input, variable, branch ແລະ loop":"有输入、变量、分支和循环","ມີວິທີຊະນະ":"有赢的方法","ມີວິທີແພ້":"有输的方法","ບັນທຶກ v1 ແລະ v2":"保存v1和v2"};
+/* English lines that had no translation yet: rules and question ideas */
+const EXTRA={
+"Think before you post. Online can stay online.":["ຄິດກ່ອນໂພສ. ສິ່ງທີ່ຢູ່ອອນລາຍອາດຢູ່ຕະຫຼອດໄປ.","发帖前先想一想。网上的东西可能一直留着。"],
+"Deleted is not gone. Friends can screenshot it.":["ລຶບແລ້ວບໍ່ໄດ້ໝາຍຄວາມວ່າຫາຍໄປ. ໝູ່ອາດຖ່າຍພາບໜ້າຈໍໄວ້.","删除不等于消失。朋友可能已经截图了。"],
+"Keep info private. Address, school, phone, birthday.":["ເກັບຂໍ້ມູນເປັນຄວາມລັບ: ທີ່ຢູ່, ໂຮງຮຽນ, ເບີໂທ, ວັນເກີດ.","保护个人信息：地址、学校、电话、生日。"],
+"Ask before you post a friend's photo.":["ຖາມກ່ອນໂພສຮູບຂອງໝູ່.","发朋友的照片前先问一下。"],
+"Use two locks (MFA). A code on a grown-up's phone.":["ໃຊ້ລັອກສອງຊັ້ນ (MFA): ລະຫັດທີ່ສົ່ງມາໂທລະສັບຂອງຜູ້ໃຫຍ່.","使用两把锁（MFA）：验证码发到大人的手机上。"],
+"Know, have, are. Password, phone code, fingerprint.":["ຮູ້, ມີ, ເປັນ: ລະຫັດຜ່ານ, ລະຫັດທາງໂທລະສັບ, ລາຍນິ້ວມື.","知道的、拥有的、身体的：密码、手机验证码、指纹。"],
+"Long and random wins. pizza-moon-rocket.":["ຍາວ ແລະ ສຸ່ມ ຊະນະ: pizza-moon-rocket.","又长又随机最安全：pizza-moon-rocket。"],
+"Never share passwords or login codes.":["ຢ່າແບ່ງປັນລະຫັດຜ່ານ ຫຼື ລະຫັດເຂົ້າລະບົບ.","永远不要分享密码或登录验证码。"],
+"Free prize? Stop! Close pop-ups that want passwords.":["ລາງວັນຟຣີ? ຢຸດ! ປິດປັອບອັບທີ່ຂໍລະຫັດຜ່ານ.","免费大奖？停！关掉要密码的弹窗。"],
+"Don't click strange links.":["ຢ່າກົດລິ້ງແປກໆ.","不要点奇怪的链接。"],
+"Strangers stay strangers in game chat.":["ຄົນແປກໜ້າໃນແຊັດເກມ ຍັງແມ່ນຄົນແປກໜ້າ.","游戏聊天里的陌生人还是陌生人。"],
+"Tell a trusted adult if something feels wrong.":["ບອກຜູ້ໃຫຍ່ທີ່ໄວ້ໃຈໄດ້ ຖ້າມີຫຍັງຮູ້ສຶກບໍ່ຖືກ.","如果感觉不对，告诉你信任的大人。"],
+"Sam deletes a silly photo. Is every copy gone?":["ແຊມລຶບຮູບຕະຫຼົກ. ທຸກສຳເນົາຫາຍໄປແລ້ວບໍ?","萨姆删了一张搞笑照片。所有副本都没了吗？"],
+"Should you post your home address online?":["ເຈົ້າຄວນໂພສທີ່ຢູ່ເຮືອນໃນອອນລາຍບໍ?","你应该把家庭住址发到网上吗？"],
+"A photo shows your school uniform. Is it safe to post for everyone?":["ຮູບເຫັນເຄື່ອງແບບໂຮງຮຽນຂອງເຈົ້າ. ໂພສໃຫ້ທຸກຄົນເຫັນປອດໄພບໍ?","照片里能看到你的校服。发给所有人看安全吗？"],
+"Should you ask a friend before you post their photo?":["ເຈົ້າຄວນຖາມໝູ່ກ່ອນໂພສຮູບຂອງເຂົາບໍ?","发朋友的照片前应该先问他们吗？"],
+"Which is safe to share? a = your favourite colour b = your phone number":["ອັນໃດແບ່ງປັນໄດ້ຢ່າງປອດໄພ? a = ສີທີ່ມັກ b = ເບີໂທລະສັບຂອງເຈົ້າ","哪个可以安全分享？a = 你最喜欢的颜色 b = 你的电话号码"],
+"Are your searches part of your digital footprint?":["ການຄົ້ນຫາຂອງເຈົ້າ ແມ່ນສ່ວນໜຶ່ງຂອງຮອຍຕີນດິຈິຕອນບໍ?","你的搜索记录是数字足迹的一部分吗？"],
+"An app sends a code to your grown-up's phone when you log in. Is that a good extra lock?":["ແອັບສົ່ງລະຫັດໄປໂທລະສັບຂອງຜູ້ໃຫຍ່ ເມື່ອເຈົ້າເຂົ້າລະບົບ. ນັ້ນແມ່ນລັອກເພີ່ມທີ່ດີບໍ?","登录时，应用把验证码发到大人的手机上。这是一把好的额外的锁吗？"],
+"A fingerprint is a lock you... k = KNOW h = HAVE a = ARE":["ລາຍນິ້ວມືແມ່ນລັອກທີ່ເຈົ້າ... k = ຮູ້ h = ມີ a = ເປັນ","指纹是一种你……的锁 k = 知道 h = 拥有 a = 身体本身"],
+"A password is a lock you... k = KNOW h = HAVE a = ARE":["ລະຫັດຜ່ານແມ່ນລັອກທີ່ເຈົ້າ... k = ຮູ້ h = ມີ a = ເປັນ","密码是一种你……的锁 k = 知道 h = 拥有 a = 身体本身"],
+"A phone code is a lock you... k = KNOW h = HAVE a = ARE":["ລະຫັດທາງໂທລະສັບແມ່ນລັອກທີ່ເຈົ້າ... k = ຮູ້ h = ມີ a = ເປັນ","手机验证码是一种你……的锁 k = 知道 h = 拥有 a = 身体本身"],
+"Which password is stronger? a = 123456 b = pizza-moon-rocket":["ລະຫັດຜ່ານໃດແຂງແຮງກວ່າ? a = 123456 b = pizza-moon-rocket","哪个密码更强？a = 123456 b = pizza-moon-rocket"],
+"Your best friend asks for your password. Should you tell them?":["ໝູ່ສະໜິດຂໍລະຫັດຜ່ານຂອງເຈົ້າ. ເຈົ້າຄວນບອກບໍ?","你最好的朋友问你的密码。你应该告诉他吗？"],
+"Is your pet's name a good password?":["ຊື່ສັດລ້ຽງຂອງເຈົ້າ ເປັນລະຫັດຜ່ານທີ່ດີບໍ?","宠物的名字是好密码吗？"],
+"A pop-up says: type your password to win a prize! Should you type it?":["ປັອບອັບບອກວ່າ: ພິມລະຫັດຜ່ານເພື່ອຊະນະລາງວັນ! ເຈົ້າຄວນພິມບໍ?","弹窗说：输入密码就能赢大奖！你应该输入吗？"],
+"Someone you don't know sends a link: \"Is this you??\" Should you click it?":["ຄົນທີ່ເຈົ້າບໍ່ຮູ້ຈັກສົ່ງລິ້ງມາ: \"ນີ້ແມ່ນເຈົ້າບໍ??\" ເຈົ້າຄວນກົດບໍ?","一个你不认识的人发来链接：“这是你吗？？”你应该点吗？"],
+"A player in a game chat asks which school you go to. Should you tell them?":["ຜູ້ຫຼິ້ນໃນແຊັດເກມຖາມວ່າເຈົ້າຮຽນໂຮງຮຽນໃດ. ເຈົ້າຄວນບອກບໍ?","游戏聊天里有玩家问你在哪个学校。你应该告诉他吗？"],
+"Something online makes you feel scared. What should you do? a = keep it secret b = tell a grown-up":["ມີສິ່ງໃດໃນອອນລາຍເຮັດໃຫ້ເຈົ້າຢ້ານ. ເຈົ້າຄວນເຮັດແນວໃດ? a = ເກັບເປັນຄວາມລັບ b = ບອກຜູ້ໃຫຍ່","网上的东西让你害怕。你该怎么做？a = 保密不说 b = 告诉大人"],
+"A free torch app wants your contacts. Should you tap Allow?":["ແອັບໄຟສາຍຟຣີຂໍລາຍຊື່ຜູ້ຕິດຕໍ່ຂອງເຈົ້າ. ເຈົ້າຄວນກົດອະນຸຍາດບໍ?","一个免费手电筒应用要你的通讯录。你应该点“允许”吗？"],
+"Get out your plan from Monday. Open Scratch. By the end of today your game is finished, tested and saved.":["ເອົາແຜນຈາກວັນຈັນອອກມາ. ເປີດ Scratch. ກ່ອນໝົດມື້ນີ້ ເກມຂອງເຈົ້າຕ້ອງສຳເລັດ, ທົດລອງ ແລະ ບັນທຶກແລ້ວ.","拿出星期一的计划。打开Scratch。今天结束前，你的游戏要完成、测试并保存好。"],
+"Pick ONE rule for your game. Use these questions, or change them to make your own.":["ເລືອກກົດ 1 ຂໍ້ ສຳລັບເກມຂອງເຈົ້າ. ໃຊ້ຄຳຖາມເຫຼົ່ານີ້ ຫຼື ປ່ຽນເປັນຄຳຖາມຂອງເຈົ້າເອງ.","为你的游戏选一条规则。可以用这些问题，或改成你自己的问题。"],
+"Tick each step when it works.":["ໝາຍຖືກແຕ່ລະຂັ້ນ ເມື່ອມັນເຮັດວຽກໄດ້.","每一步能运行时就打勾。"],
+"Swap seats. Play their game like a Year 3 student. Press Start when you click their green flag.":["ສັບປ່ຽນບ່ອນນັ່ງ. ຫຼິ້ນເກມຂອງເຂົາເຈົ້າຄືກັບນັກຮຽນ ປ.3. ກົດ Start ເມື່ອເຈົ້າກົດທຸງສີຂຽວ.","交换座位。像三年级学生一样玩他们的游戏。点他们的绿旗时按“开始”。"],
+"Read your sticky note. Fix ONE thing. Stuck? Check the common bugs.":["ອ່ານສະຕິກເກີຂອງເຈົ້າ. ແກ້ໄຂ 1 ຢ່າງ. ຕິດບັນຫາບໍ? ເບິ່ງ bug ທີ່ພົບເລື້ອຍ.","读你的便利贴。修改一处。卡住了？看看常见的错误。"],
+"Tick each one your game does. Be honest!":["ໝາຍຖືກແຕ່ລະຂໍ້ທີ່ເກມຂອງເຈົ້າເຮັດໄດ້. ຊື່ສັດ!","你的游戏做到哪一项就打勾。要诚实！"],
+"Then stick it next to their computer.":["ແລ້ວຕິດໄວ້ຂ້າງຄອມພິວເຕີຂອງເຂົາເຈົ້າ.","然后贴在他们的电脑旁边。"]};
+const store2={get(k,d){try{const v=localStorage.getItem('y6dp2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('y6dp2_'+k,JSON.stringify(v))}catch(e){}}};
+let LANG=store2.get('lang','lo'),SLOW=store2.get('slow',false);
+const nrm=s=>String(s||'').replace(/\s+/g,' ').trim();
+/* 1. pair every Lao line with a Chinese line */
+function addZh(){document.querySelectorAll('.lao').forEach(l=>{if(l.dataset.done)return;l.dataset.done=1;l.setAttribute('lang','lo');
+  const zh=ZH_OF_LAO[nrm(l.textContent)];if(!zh)return;const z=document.createElement(l.tagName==='DIV'?'div':'p');z.className='zh';z.setAttribute('lang','zh');z.textContent=zh;l.after(z)})}
+/* 2. add Lao + Chinese under English lines that had none */
+function addExtra(){document.querySelectorAll('.lead,.rules li,.qcard .q,.card>p').forEach(e=>{if(e.dataset.done||e.classList.contains('lao')||e.classList.contains('zh'))return;
+  const key=nrm(e.textContent);const t=EXTRA[key];if(!t)return;e.dataset.done=1;
+  const add=(cls,lang,txt)=>{const d=document.createElement(e.tagName==='LI'?'span':'span');d.className=cls+' sub';d.setAttribute('lang',lang);d.textContent=txt;e.appendChild(d)};
+  add('lao','lo',t[0]);add('zh','zh',t[1])})}
+addZh();addExtra();
+/* 3. toolbar */
+const bar=document.createElement('div');bar.className='langbar';
+bar.innerHTML=`<div class="seg" role="group" aria-label="Second language"><button data-l="en">English</button><button data-l="lo" lang="lo">+ ລາວ</button><button data-l="zh" lang="zh">+ 中文</button></div><button class="slow" title="Slower reading" aria-pressed="false">🐢</button><button class="say">🔊 Listen</button>`;
+document.querySelector('.top').appendChild(bar);
+const toast=document.createElement('div');toast.className='toast';document.body.appendChild(toast);
+let tT;function note(t){toast.textContent=t;toast.classList.add('show');clearTimeout(tT);tT=setTimeout(()=>toast.classList.remove('show'),3400)}
+function pickVoice(code){if(!('speechSynthesis' in window))return null;const vs=speechSynthesis.getVoices();
+  const pref=code==='en'?['en-gb','en-au','en-us','en']:code==='zh'?['zh-cn','zh-hans','cmn','zh']:['lo'];
+  for(const p of pref){const v=vs.find(v=>v.lang.toLowerCase().replace('_','-').startsWith(p));if(v)return v}return null}
+function syncLang(){document.body.dataset.lang=LANG;bar.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
+  bar.querySelector('.slow').classList.toggle('on',SLOW);bar.querySelector('.slow').setAttribute('aria-pressed',SLOW)}
+bar.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{LANG=b.dataset.l;store2.set('lang',LANG);syncLang();stopTalk();
+  if(LANG==='lo'&&'speechSynthesis' in window&&!pickVoice('lo'))note('Lao text is on. This device has no Lao voice, so 🔊 reads the English.');
+  if(LANG==='zh'&&'speechSynthesis' in window&&!pickVoice('zh'))note('Chinese text is on. This device has no Chinese voice, so 🔊 reads the English.')});
+bar.querySelector('.slow').onclick=()=>{SLOW=!SLOW;store2.set('slow',SLOW);syncLang();note(SLOW?'Slow reading on 🐢':'Normal reading speed')};
+syncLang();
+/* 4. read aloud: English first, then the chosen language if the device has that voice */
+const clean=s=>s.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{2190}-\u{21FF}]/gu,'').replace(/_{3,}/g,' blank ').replace(/\s+/g,' ').trim();
+const enText=e=>{const c=e.cloneNode(true);c.querySelectorAll('.lao,.zh,.copy').forEach(x=>x.remove());return clean(c.textContent)};
+let talking=false,lit=null;
+function light(el){if(lit)lit.classList.remove('speaking');lit=el;if(el){el.classList.add('speaking');el.scrollIntoView({behavior:'smooth',block:'nearest'})}}
+function stopTalk(){if('speechSynthesis' in window)speechSynthesis.cancel();talking=false;light(null);const s=bar.querySelector('.say');s.classList.remove('on');s.textContent='🔊 Listen'}
+function speak(list){if(!('speechSynthesis' in window)){note('Read-aloud is not available on this device.');return}
+  speechSynthesis.cancel();const en=pickVoice('en'),sec=LANG==='en'?null:pickVoice(LANG);const q=[];
+  list.forEach(e=>{const t=enText(e);if(t)q.push([e,t,en,'en-GB']);
+    if(sec){const s=e.matches('.lao,.zh')?null:(e.querySelector(':scope > .'+(LANG==='lo'?'lao':'zh'))||(e.nextElementSibling&&e.nextElementSibling.classList.contains(LANG==='lo'?'lao':'zh')?e.nextElementSibling:null));
+      if(s)q.push([s,clean(s.textContent),sec,sec.lang])}});
+  if(!q.length)return;talking=true;const b=bar.querySelector('.say');b.classList.add('on');b.textContent='⏹ Stop';
+  q.forEach(([e,t,v,lg],i)=>{const u=new SpeechSynthesisUtterance(t);if(v)u.voice=v;u.lang=lg;u.rate=SLOW?0.7:0.92;u.onstart=()=>light(e);
+    if(i===q.length-1){u.onend=stopTalk;u.onerror=stopTalk}speechSynthesis.speak(u)})}
+function sectionEls(){const s=document.querySelector('main section.on');if(!s)return[];
+  return [...s.querySelectorAll('h2,.lead,.card h3,.card>p:not(.lao):not(.zh),.rules li,.qcard .q,.check .t,.bug summary')].filter(e=>e.offsetParent!==null&&!e.closest('details.teacher'))}
+bar.querySelector('.say').onclick=()=>{if(talking){stopTalk();return}speak(sectionEls())};
+document.querySelector('main').addEventListener('click',ev=>{if(ev.target.closest('button,a,input,summary,label'))return;
+  const el=ev.target.closest('.lead,.card>p,.rules li,.qcard .q,.lao,.zh,h2');if(!el||el.closest('details.teacher'))return;
+  if(el.matches('.lao,.zh')){const lg=el.matches('.lao')?'lo':'zh',v=pickVoice(lg);if(!v){note(lg==='lo'?'No Lao voice on this device.':'No Chinese voice on this device.');return}
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean(el.textContent));u.voice=v;u.lang=v.lang;u.rate=SLOW?0.7:0.92;u.onstart=()=>light(el);u.onend=()=>light(null);speechSynthesis.speak(u);return}
+  speak([el])});
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+document.querySelectorAll('main section').forEach(s=>{const l=s.querySelector('.lead');if(l&&!s.querySelector('.tap-hint')){const h=document.createElement('p');h.className='tap-hint';h.textContent='🔊 Tap any line to hear it.';l.after(h)}});
+const _go=go;go=function(i){stopTalk();_go(i)};
 go(cur);
 })();
 </script>
